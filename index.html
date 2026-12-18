@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>كيرلس جون | سيستم إدارة جيم</title>
+<title>كيرلس جون | نظام إدارة ورقابة مالية للجيم</title>
 <meta name="claude:search" content="Bilingual Arabic and English portfolio page for a freelance builder of gym and sports-club management systems. It has an interactive demo with fictional data for four roles: manager dashboard, branch admin invoicing and check-in, a coach page with schedule and ranking, and a client membership page. Dark teal and orange landing page, like a SaaS product site.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
@@ -107,6 +107,30 @@ input,select.f{font:16px Cairo,sans-serif;min-height:44px;border-radius:10px;bor
 .proof b{font-size:clamp(30px,4vw,44px);font-weight:800;color:var(--acc);line-height:1.1}
 .proof span{color:var(--mute);font-size:14px}
 .proof .note{grid-column:1/-1}
+.kicker{display:inline-block;background:#ffffff1a;border-radius:8px;padding:4px 12px;font-weight:700;margin-bottom:14px;direction:ltr}
+.vband{background:var(--deep2);color:#fff}
+.vwrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:clamp(20px,4vw,48px);align-items:center}
+.vband .sec-sub{color:#cfe3e6}
+#vid{width:100%;border-radius:14px;background:#000;aspect-ratio:16/9;box-shadow:0 20px 50px #0006}
+.rband{background:var(--panel)}
+.rcards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin-top:24px}
+.rcard{background:var(--card);border-radius:14px;padding:18px;display:flex;flex-direction:column;gap:8px}
+.rcard p{color:var(--mute)}
+.rcard .btn{margin-top:auto}
+.secs{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:clamp(16px,3vw,28px);margin-top:24px}
+.secs div{display:grid;grid-template-columns:44px minmax(0,1fr);gap:4px 12px}
+.secs svg{grid-row:span 2;width:44px;height:44px;padding:10px;border-radius:12px;background:var(--deep);color:#fff}
+.secs p{color:var(--mute)}
+.rw .row{grid-template-columns:minmax(6em,10em) minmax(0,1fr) 7.5em}
+.rsel{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+.rsel button{font:600 13px Cairo,sans-serif;min-height:36px;padding:0 12px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.rsel button[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:#fff}
+.pl td:last-child,.pl th:last-child{text-align:end}
+.pl tr.tot td{font-weight:800;border-top:2px solid var(--ink)}
+.pl tr.sub td{font-weight:700;background:var(--panel)}
+.neg{color:var(--acc)}
+.qsub{color:#51666a;font-size:14px;margin-top:-6px}
+@media(max-width:860px){.vwrap{grid-template-columns:minmax(0,1fr)}}
 .blank{display:inline-block;border-bottom:2px dashed #ffffffaa;min-width:12em;padding-bottom:2px}
 footer{background:var(--deep2);color:#9fb6ba;padding:20px max(5vw,16px);font-size:14px}
 @media(max-width:860px){.hero .wrap,.about{grid-template-columns:minmax(0,1fr)}}
@@ -147,15 +171,16 @@ footer{background:var(--deep2);color:#9fb6ba;padding:20px max(5vw,16px);font-siz
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
 <body>
-<nav><div class="wrap"><b data-k="name"></b><a href="#demo" data-k="navDemo"></a><a href="#features" data-k="navFeat"></a><a href="#process" data-k="navProc"></a><a href="#contact" data-k="navContact"></a><button id="lang" class="lang" aria-label="Language"></button></div></nav>
+<nav><div class="wrap"><b data-k="name"></b><a href="#demo" data-k="navDemo"></a><a href="#reports" data-k="navRep"></a><a href="#features" data-k="navFeat"></a><a href="#process" data-k="navProc"></a><a href="#contact" data-k="navContact"></a><button id="lang" class="lang" aria-label="Language"></button></div></nav>
 
 <header class="hero band" id="demo">
  <div class="wrap">
   <div>
+   <p class="kicker">Gym Management &amp; Financial Control System</p>
    <h1 data-k="h1"></h1>
    <p class="lead" data-k="lead"></p>
    <div class="facts" id="facts"></div>
-   <div class="cta"><a class="btn a" href="#contact" data-k="cta1"></a><a class="btn g" href="#roles" data-k="cta2"></a></div>
+   <div class="cta"><a class="btn a" href="#contact" data-k="cta1"></a><a class="btn g" href="#video" data-k="cta2"></a></div>
   </div>
   <div>
    <div class="app" id="app">
@@ -172,6 +197,13 @@ footer{background:var(--deep2);color:#9fb6ba;padding:20px max(5vw,16px);font-siz
  </div>
 </header>
 
+<section class="band vband" id="video">
+ <div class="wrap vwrap">
+  <div><h2 data-k="vidH"></h2><p class="sec-sub" data-k="vidP"></p></div>
+  <video id="vid" src="demo.mp4" poster="poster.jpg" controls playsinline preload="metadata"></video>
+ </div>
+</section>
+
 <section class="band" id="pain">
  <div class="wrap">
   <h2 data-k="painH"></h2>
@@ -187,6 +219,14 @@ footer{background:var(--deep2);color:#9fb6ba;padding:20px max(5vw,16px);font-siz
  </div>
 </section>
 
+<section class="band rband" id="reports">
+ <div class="wrap">
+  <h2 data-k="repH"></h2>
+  <p class="sec-sub" data-k="repSub"></p>
+  <div class="rcards" id="rcards"></div>
+ </div>
+</section>
+
 <section class="band" id="features">
  <div class="wrap">
   <h2 data-k="featH"></h2>
@@ -199,6 +239,14 @@ footer{background:var(--deep2);color:#9fb6ba;padding:20px max(5vw,16px);font-siz
  <div class="wrap">
   <h2 data-k="procH"></h2>
   <div class="steps" id="steps"></div>
+ </div>
+</section>
+
+<section class="band sband" id="security">
+ <div class="wrap">
+  <h2 data-k="secH"></h2>
+  <p class="sec-sub" data-k="secSub"></p>
+  <div class="secs" id="secs"></div>
  </div>
 </section>
 
@@ -225,9 +273,13 @@ footer{background:var(--deep2);color:#9fb6ba;padding:20px max(5vw,16px);font-siz
   </div>
   <form class="qf" id="qf">
    <h3 data-k="qfH"></h3>
+   <p class="qsub" data-k="qfSub"></p>
+   <label><span data-k="qName"></span><input id="q-name" autocomplete="name"></label>
    <label><span data-k="qGym"></span><input id="q-gym" autocomplete="organization"></label>
    <label><span data-k="qBr"></span><select class="f" id="q-br"></select></label>
    <label><span data-k="qNow"></span><select class="f" id="q-now"></select></label>
+   <label><span data-k="qWhere"></span><select class="f" id="q-where"></select></label>
+   <label><span data-k="qWhen"></span><select class="f" id="q-when"></select></label>
    <a class="btn" id="q-send" href="https://wa.me/201036236561" target="_blank" rel="noopener" data-k="waBtn"></a>
   </form>
  </div>
@@ -241,13 +293,13 @@ const $=i=>document.getElementById(i);
 let L='ar';
 try{L=localStorage.getItem('pf-lang')||'ar'}catch(e){}
 const T={
-ar:{name:'كيرلس جون',navDemo:'الديمو',navFeat:'المميزات',navProc:'طريقة الشغل',navContact:'تواصل',langBtn:'English',
-h1:'سيستم إدارة جيم متفصّل على مقاس شغلك',
-lead:'أنا كيرلس، محاسب ومدير حسابات بشتغل جوه مجال الجيمات والفروع الرياضية. بنيت سيستم كامل بيشغّل الفواتير والحضور والاشتراكات والمدربين والصلاحيات لأكتر من فرع، وبعمله لأصحاب الجيمات اللي لسه شغالين على شيتات ودفاتر.',
+ar:{name:'كيرلس جون',navDemo:'الديمو',navFeat:'المميزات',navRep:'التقارير المالية',navProc:'طريقة الشغل',navContact:'تواصل',langBtn:'English',
+h1:'نظام متكامل لإدارة التشغيل والرقابة المالية للجيم',
+lead:'أنا كيرلس، محاسب ومدير حسابات بشتغل جوه مجال الجيمات والفروع الرياضية. بنيت نظام أونلاين بيشغّل الفواتير والحضور والاشتراكات والمدربين والصلاحيات لأكتر من فرع، وبعمله لأصحاب الجيمات اللي لسه شغالين على شيتات ودفاتر.',
 facts:['متعمل لجيم حقيقي بـ 4 فروع','أكتر من فرع بأسعار مختلفة','صلاحيات لكل موظف','صفحة للمدرب وصفحة للعميل','يشتغل من الموبايل'],
-cta1:'اطلب ديمو لجيمك',cta2:'شوف كل دور بيشوف إيه',demoNote:'ديمو تفاعلي ببيانات وأسماء وهمية بالكامل. غيّر "الدخول كـ" تشوف شاشة المدير أو الأدمن أو المدرب أو العميل.',
+cta1:'احجز Demo مجاني لجيمك',cta2:'شوف الفيديو',demoNote:'ديمو تفاعلي ببيانات وأسماء وهمية بالكامل. غيّر "الدخول كـ" تشوف شاشة المدير أو الأدمن أو المدرب أو العميل.',
 roleNames:{m:'المدير',a:'أدمن الفرع',c:'المدرب',u:'العميل'},
-tabs:{dash:'لوحة المدير',inv:'فاتورة جديدة',chk:'تسجيل حضور',cli:'العملاء',cday:'يومي',cmine:'عملائي',cperf:'أدائي',ucard:'اشتراكي',uhist:'زياراتي وفواتيري'},
+tabs:{dash:'لوحة المدير',rep:'التقارير المالية',inv:'فاتورة جديدة',chk:'تسجيل حضور',cli:'العملاء',cday:'يومي',cmine:'عملائي',cperf:'أدائي',ucard:'اشتراكي',uhist:'زياراتي وفواتيري'},
 branches:['فرع المعادي','فرع التجمع','فرع زايد'],cur:'ج.م',k:'ألف',
 months:['يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'],
 revDec:'إيراد ديسمبر',vsNov:'عن نوفمبر',activeSubs:'اشتراكات سارية',todayVisits:'حضور النهارده',debts:'مديونيات على العملاء',revTitle:'الإيراد الشهري',
@@ -276,16 +328,30 @@ aboutH:'ليه محاسب هو اللي يبني السيستم؟',aboutP:'لأ�
 proof:[['4','فروع لمجموعة جيمات حقيقية، كل فرع بأسعاره'],['48','صلاحية بيتحكم فيها صاحب الشغل لكل وظيفة'],['+300','اختبار آلي قبل أي تحديث']],proofNote:'السيستم اتبنى لمجموعة جيمات بـ 4 فروع في مصر، وبيتجهّز للتشغيل في فروعها.',aboutH3:'اللي هتلاقيه معايا',about:['بفهم شغل الريسيبشن والمدربين والحسابات من جوه، مش من برا.','كل خطوة بتتجرب ببيانات تجريبية الأول قبل ما داتا عملائك تتنقل.','داتا كل جيم في قاعدة بيانات خاصة بيه، ونسخة احتياطية أسبوعية.','دعم شهري بعد التسليم للتعديلات والإضافات.'],
 painH:'لو ده بيحصل عندك، السيستم ده معمول ليك',
 pains:[['العميل بيقول فاضله حصص والشيت بيقول خلّص','كل حضور بيخصم الحصة لحظتها، والعميل نفسه شايف رصيده.'],['خصومات بتطلع من غير ما تعرف','كل موظف ليه حد خصم، وأكتر منه بيستنى موافقتك.'],['فلوس متحصلتش ومحدش فاكر','الباقي من أي فاتورة بيتسجل مديونية على اسم العميل.'],['تقفيل الشهر بياخد أيام','الإيرادات والمديونيات والتارجت جاهزين لكل فرع في أي وقت.'],['مش عارف مين هيجدد ومين هيمشي','قايمة باللي حصصه أو مدته قربت تخلص علشان تكلمه قبلها.'],['كل فرع شغال بطريقته','نفس السيستم لكل الفروع، وكل فرع بأسعاره ومدربينه.']],
-qfH:'ابعتلي في دقيقة',qGym:'اسم الجيم',qBr:'عدد الفروع',qNow:'شغال حالياً على',brOpts:['فرع واحد','2 إلى 3 فروع','4 فروع أو أكتر'],nowOpts:['شيت إكسل أو جوجل شيت','دفاتر وورق','برنامج تاني مش مريحني','لسه بفتح الجيم'],
-waMsg:(g,b,n)=>`أهلاً كيرلس، شفت البورتفوليو ومهتم بسيستم إدارة جيم.${g?`\nالجيم: ${g}`:''}\nعدد الفروع: ${b}\nشغالين حالياً على: ${n}`,fab:'كلّمني',
-contactH:'عايز سيستم زي ده لجيمك؟',contactP:'الديمو اللي فوق مجاني تجربه زي ما انت عايز. ابعتلي عدد الفروع وطريقة شغلك الحالية، وأعملك ديمو على أسعارك وباكدجاتك.',wa:'واتساب',mail:'إيميل',waBlank:'رقم الواتساب',mailBlank:'الإيميل',waBtn:'ابعت على واتساب',footer:'© 2026 كيرلس جون · كل الأسماء والأرقام في الديمو وهمية.'},
-en:{name:'Kerolos John',navDemo:'Demo',navFeat:'Features',navProc:'How I work',navContact:'Contact',langBtn:'عربي',
-h1:'A gym management system built around how you work',
-lead:"I'm Kerolos, an accountant and head of accounts working inside the gym and sports-club business. I built a full system that runs invoicing, check-ins, memberships, coaches and permissions across several branches, and I build it for gym owners who still run on spreadsheets and notebooks.",
+
+vidH:'شوف النظام شغال في 90 ثانية',vidP:'جولة سريعة على شاشات المدير والريسيبشن والمدرب والعميل والتقارير المالية، ببيانات وهمية.',
+repH:'رقابة مالية مش مجرد حضور وفواتير',repSub:'كل تقرير جاهز لكل فرع في أي وقت، من غير ما حد يجمّع شيتات آخر الشهر. دوس على أي تقرير تشوفه في الديمو.',
+reps:{re:['الإيرادات والمصروفات','الإيراد من كل خدمة قصاد كل بند مصروف، للفرع أو للشركة كلها.'],pl:['الأرباح والخسائر','الإيراد، تكلفة المدربين، المصروفات، وصافي الربح وهامشه شهر بشهر.'],dbt:['مديونيات العملاء','مين عليه فلوس وبقاله أد إيه، متقسمة على أعمار الدين.'],cp:['مستحقات المدربين','نسبة كل مدرب من إيراد عملاءه، المدفوع له والباقي.'],cmp:['مقارنة أداء الفروع','الإيراد والربح والاشتراكات والتجديد والمديونيات لكل فرع جنب بعض.'],exp:['الاشتراكات المنتهية','اللي خلص واللي قرب يخلص، ومين اتكلّم ومين لسه.']},
+showRep:'افتح التقرير',
+repLines:{gym:'اشتراكات الجيم',pt:'برايفت',sw:'سباحة',shop:'منتجات ومشروبات',sal:'رواتب الإدارة والريسيبشن',rent:'الإيجار',util:'كهرباء ومياه',mnt:'صيانة',mkt:'تسويق'},
+revenue:'الإيرادات',expenses:'المصروفات',coachCost:'تكلفة المدربين',grossP:'مجمل الربح',opex:'المصروفات التشغيلية',netP:'صافي الربح',margin:'هامش الربح',totalL:'الإجمالي',item:'البند',month:'الشهر',
+age:'عمر الدين',days:'يوم',aging:['أقل من 30 يوم','30 لـ 60 يوم','أكتر من 60 يوم'],
+coachRev:'إيراد عملاءه',coachPct:'نسبته',due:'المستحق',paidC:'اتصرف',remain:'الباقي',
+branchCol:'الفرع',renewRate:'نسبة التجديد',
+expStatus:{x:'انتهى',s:'باقي'},contacted:'اتكلّم',notYet:'لسه',endDate:'تاريخ الانتهاء',
+decNote:'أرقام ديسمبر 2026 بالجنيه، كلها وهمية.',
+secH:'داتا جيمك في أمان',secSub:'نفس الطريقة اللي النظام شغال بيها فعلاً، مش وعود.',
+secs:[['قاعدة بيانات خاصة بيك','داتا كل جيم في قاعدة بيانات لوحدها، مش متشاركة مع حد.'],['صلاحيات من قاعدة البيانات نفسها','الموظف اللي ملوش صلاحية مايقدرش يقرا الداتا حتى لو حاول، مش مجرد زرار مستخبي.'],['نسخة احتياطية أسبوعية','نسخة كاملة كل أسبوع على جهازك بصيغة Excel و SQL، والاسترجاع متجرّب.'],['دخول آمن واتصال مشفّر','كل موظف بحسابه وباسورده، والموقع كله HTTPS.'],['بيانات العملاء متخبية','رقم العميل وتفاصيله بتظهر بس للي شغله محتاجها.'],['فلوس الشيفت بتتسلّم','كل شيفت بيتقفل ويتأكد من شخص تاني قبل ما يتسلم للإدارة.']],
+qfSub:'نتقابل أونلاين أو في الجيم، وأوريك النظام على شغلك في 30 دقيقة ببلاش.',qName:'اسمك',qWhere:'الـ Demo يبقى',whereOpts:['أونلاين (زووم أو جوجل ميت)','في الجيم عندي'],qWhen:'الميعاد المناسب',whenOpts:['أقرب ميعاد متاح','الصبح','بعد الضهر','بالليل'],qfH:'احجز Demo مجاني لجيمك',qGym:'اسم الجيم',qBr:'عدد الفروع',qNow:'شغال حالياً على',brOpts:['فرع واحد','2 إلى 3 فروع','4 فروع أو أكتر'],nowOpts:['شيت إكسل أو جوجل شيت','دفاتر وورق','برنامج تاني مش مريحني','لسه بفتح الجيم'],
+waMsg:(nm,g,b,n,w,tm)=>`أهلاً كيرلس، عايز أحجز Demo مجاني للنظام.${nm?`\nالاسم: ${nm}`:''}${g?`\nالجيم: ${g}`:''}\nعدد الفروع: ${b}\nشغالين حالياً على: ${n}\nالـ Demo: ${w}\nالميعاد: ${tm}`,fab:'احجز Demo',
+contactH:'عايز سيستم زي ده لجيمك؟',contactP:'الديمو اللي فوق مجاني تجربه زي ما انت عايز. ابعتلي عدد الفروع وطريقة شغلك الحالية، وأعملك ديمو على أسعارك وباكدجاتك.',wa:'واتساب',mail:'إيميل',waBlank:'رقم الواتساب',mailBlank:'الإيميل',waBtn:'احجز الـ Demo على واتساب',footer:'© 2026 كيرلس جون · كل الأسماء والأرقام في الديمو وهمية.'},
+en:{name:'Kerolos John',navDemo:'Demo',navFeat:'Features',navRep:'Financial reports',navProc:'How I work',navContact:'Contact',langBtn:'عربي',
+h1:'Run your gym and control every pound',
+lead:"I'm Kerolos, an accountant and head of accounts working inside the gym and sports-club business. I built an online system that runs invoicing, check-ins, memberships, coaches and permissions across several branches, and I build it for gym owners who still run on spreadsheets and notebooks.",
 facts:['Built for a real 4-branch gym','Multiple branches, own prices','Permissions per staff member','Coach and client pages','Works on mobile'],
-cta1:'Get a demo for your gym',cta2:'See what each role gets',demoNote:'Interactive demo with entirely fictional names and numbers. Switch "Log in as" to see the manager, admin, coach or client screens.',
+cta1:'Book a free demo for your gym',cta2:'Watch the video',demoNote:'Interactive demo with entirely fictional names and numbers. Switch "Log in as" to see the manager, admin, coach or client screens.',
 roleNames:{m:'Manager',a:'Branch admin',c:'Coach',u:'Client'},
-tabs:{dash:'Dashboard',inv:'New invoice',chk:'Check-in',cli:'Clients',cday:'My day',cmine:'My clients',cperf:'My stats',ucard:'My membership',uhist:'Visits & invoices'},
+tabs:{dash:'Dashboard',rep:'Financial reports',inv:'New invoice',chk:'Check-in',cli:'Clients',cday:'My day',cmine:'My clients',cperf:'My stats',ucard:'My membership',uhist:'Visits & invoices'},
 branches:['Maadi branch','New Cairo branch','Zayed branch'],cur:'EGP',k:'k',
 months:['Jul','Aug','Sep','Oct','Nov','Dec'],
 revDec:'December revenue',vsNov:'vs November',activeSubs:'Active memberships',todayVisits:'Visits today',debts:'Client balances due',revTitle:'Monthly revenue',
@@ -314,9 +380,23 @@ aboutH:'Why have an accountant build it?',aboutP:"Because most gym problems show
 proof:[['4','branches of a real gym group, each with its own prices'],['48','permissions the owner controls per job role'],['300+','automated tests before every update']],proofNote:'The system was built for a 4-branch gym group in Egypt and is being prepared to run in its branches.',aboutH3:'What you get working with me',about:['I know reception, coaching and accounts work from the inside.','Every step is tested on sample data before your client data moves.','Each gym gets its own database and a weekly backup.','Monthly support after handover for changes and additions.'],
 painH:'If this happens at your gym, this system is for you',
 pains:[['The client says sessions are left, the sheet says none','Every check-in deducts the session on the spot, and clients see their own balance.'],['Discounts go out without you knowing','Each staff member has a discount limit; anything above waits for your approval.'],['Unpaid amounts nobody remembers','Whatever is left on an invoice is recorded as debt on the client.'],['Month-end close takes days','Revenue, balances due and targets are ready for every branch at any time.'],["You don't know who will renew and who will leave",'A list of clients whose sessions or time are running out, so you call them first.'],['Every branch works its own way','One system for all branches, each with its own prices and coaches.']],
-qfH:'Message me in a minute',qGym:'Gym name',qBr:'Branches',qNow:'Currently using',brOpts:['One branch','2 to 3 branches','4 or more'],nowOpts:['Excel or Google Sheets','Paper notebooks','Another app I\'m not happy with','Opening a new gym'],
-waMsg:(g,b,n)=>`Hi Kerolos, I saw your portfolio and I'm interested in a gym management system.${g?`\nGym: ${g}`:''}\nBranches: ${b}\nCurrently using: ${n}`,fab:'Message me',
-contactH:'Want a system like this for your gym?',contactP:'The demo above is free to try as much as you like. Send me your number of branches and how you work today, and I\'ll build you a demo on your own prices and packages.',wa:'WhatsApp',mail:'Email',waBlank:'WhatsApp number',mailBlank:'Email address',waBtn:'Send on WhatsApp',footer:'© 2026 Kerolos John · All names and numbers in the demo are fictional.'}};
+
+vidH:'See it running in 90 seconds',vidP:'A quick tour of the manager, front desk, coach and client screens and the financial reports, with fictional data.',
+repH:'Financial control, not just check-ins and invoices',repSub:'Every report is ready for every branch at any time, with nobody merging spreadsheets at month end. Pick a report to open it in the demo.',
+reps:{re:['Revenue & expenses','Revenue by service against every expense line, per branch or for the whole company.'],pl:['Profit & loss','Revenue, coach cost, expenses, net profit and margin, month by month.'],dbt:['Client balances due','Who owes what and for how long, split into ageing buckets.'],cp:['Coach payables','Each coach\'s share of their clients\' revenue, what was paid and what is left.'],cmp:['Branch comparison','Revenue, profit, memberships, renewals and balances due for each branch side by side.'],exp:['Expired memberships','Who has ended and who is about to, and who has been called.']},
+showRep:'Open report',
+repLines:{gym:'Gym memberships',pt:'Private training',sw:'Swimming',shop:'Shop & drinks',sal:'Admin & front desk salaries',rent:'Rent',util:'Utilities',mnt:'Maintenance',mkt:'Marketing'},
+revenue:'Revenue',expenses:'Expenses',coachCost:'Coach cost',grossP:'Gross profit',opex:'Operating expenses',netP:'Net profit',margin:'Net margin',totalL:'Total',item:'Line',month:'Month',
+age:'Age',days:'days',aging:['Under 30 days','30 to 60 days','Over 60 days'],
+coachRev:'Client revenue',coachPct:'Share',due:'Due',paidC:'Paid',remain:'Remaining',
+branchCol:'Branch',renewRate:'Renewal rate',
+expStatus:{x:'Ended',s:'Left'},contacted:'Called',notYet:'Not yet',endDate:'End date',
+decNote:'December 2026 figures in EGP, all fictional.',
+secH:'Your gym data stays safe',secSub:'This is how the system already works, not a promise.',
+secs:[['Your own database','Each gym\'s data lives in its own database, shared with no one.'],['Permissions in the database itself','Staff without a permission cannot read the data even if they try; it is not just a hidden button.'],['Weekly backup','A full copy every week on your own computer (Excel and SQL), with restore tested.'],['Secure logins, encrypted traffic','Every staff member has their own login, and the whole site runs on HTTPS.'],['Client details hidden','A client\'s phone and details show only to staff whose job needs them.'],['Shift cash handed over','Every shift is closed and confirmed by a second person before it goes to management.']],
+qfSub:'We meet online or at your gym, and I show you the system on your own setup in 30 minutes, free.',qName:'Your name',qWhere:'Demo',whereOpts:['Online (Zoom or Google Meet)','At my gym'],qWhen:'Best time',whenOpts:['Earliest available','Morning','Afternoon','Evening'],qfH:'Book a free demo for your gym',qGym:'Gym name',qBr:'Branches',qNow:'Currently using',brOpts:['One branch','2 to 3 branches','4 or more'],nowOpts:['Excel or Google Sheets','Paper notebooks','Another app I\'m not happy with','Opening a new gym'],
+waMsg:(nm,g,b,n,w,tm)=>`Hi Kerolos, I'd like to book a free demo of the system.${nm?`\nName: ${nm}`:''}${g?`\nGym: ${g}`:''}\nBranches: ${b}\nCurrently using: ${n}\nDemo: ${w}\nTime: ${tm}`,fab:'Book a demo',
+contactH:'Want a system like this for your gym?',contactP:'The demo above is free to try as much as you like. Send me your number of branches and how you work today, and I\'ll build you a demo on your own prices and packages.',wa:'WhatsApp',mail:'Email',waBlank:'WhatsApp number',mailBlank:'Email address',waBtn:'Book the demo on WhatsApp',footer:'© 2026 Kerolos John · All names and numbers in the demo are fictional.'}};
 const t=k=>T[L][k];
 const fmt=n=>L==='ar'?n.toLocaleString('en-US')+' '+t('cur'):t('cur')+' '+n.toLocaleString('en-US');
 const nm=o=>o[L];
@@ -340,7 +420,7 @@ const ranking=[{c:1,p:412},{c:0,p:388},{c:3,p:301},{c:2,p:264}];
 let clientState={freeze:false,rated:0};
 const visits=['2026-12-17','2026-12-15','2026-12-12','2026-12-10','2026-12-08'];
 const invs=[{d:'2026-11-20',pk:2,a:3600},{d:'2026-10-18',pk:2,a:3240},{d:'2026-09-15',pk:0,a:900}];
-const tabs=[{id:'dash',r:'m'},{id:'inv',r:'ma'},{id:'chk',r:'ma'},{id:'cli',r:'ma'},{id:'cday',r:'c'},{id:'cmine',r:'c'},{id:'cperf',r:'c'},{id:'ucard',r:'u'},{id:'uhist',r:'u'}];
+const tabs=[{id:'dash',r:'m'},{id:'rep',r:'m'},{id:'inv',r:'ma'},{id:'chk',r:'ma'},{id:'cli',r:'ma'},{id:'cday',r:'c'},{id:'cmine',r:'c'},{id:'cperf',r:'c'},{id:'ucard',r:'u'},{id:'uhist',r:'u'}];
 let cur='dash';
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const role=()=>$('role').value,br=()=>branches[+$('branch').value];
@@ -351,7 +431,50 @@ function drawTabs(){
  if(!tabs.find(x=>x.id===cur).r.includes(r))cur=tabs.find(x=>x.r.includes(r)).id;
  $('tabs').innerHTML=tabs.filter(x=>x.r.includes(r)).map(x=>`<button role="tab" data-t="${x.id}" aria-selected="${x.id===cur}">${t('tabs')[x.id]}</button>`).join('');
 }
+
+let repK='re';
+const BI=()=>+$('branch').value;
+const fx=[1,0.8,0.6];
+const k1=n=>Math.round(n)*1000;
+function reLines(i){const b=branches[i],f=b.rev[5]/262;return {rev:[['gym',120*f],['pt',98*f],['sw',30*f],['shop',14*f]].map(([k,v])=>[k,k1(v)]),exp:[['sal',38*fx[i]],['rent',45*fx[i]],['util',14*fx[i]],['mnt',6*fx[i]],['mkt',8*fx[i]]].map(([k,v])=>[k,k1(v)])}}
+const sum=a=>a.reduce((x,y)=>x+y,0);
+function plMonth(i,m){const b=branches[i],rev=b.rev[m]*1000,cc=Math.round(rev*0.2/1000)*1000,op=sum(reLines(i).exp.map(x=>x[1])),net=rev-cc-op;return {rev,cc,op,net,mg:Math.round(net/rev*100)}}
+const debtBase=[[N('منة الله خالد','Menna Khaled'),600,12],[N('هنا وليد','Hana Walid'),1200,5],[N('تامر سعيد','Tamer Saeed'),4500,45],[N('نورهان علي','Nourhan Ali'),3100,72],[N('علي مصطفى','Ali Mostafa'),2800,20],[N('رنا إبراهيم','Rana Ibrahim'),6200,95]];
+const dF=[1,0.5,0.3];
+const debtRows=i=>debtBase.map(([n,a,d])=>[n,Math.round(a*dF[i]/50)*50,d]);
+branches.forEach((b,i)=>b.debt=sum(debtRows(i).map(r=>r[1])));
+const coachBase=[[0,38000,15200],[1,34000,13600],[2,31000,6000],[3,27000,10800]];
+const renew=[68,61,57];
+const expired=[[N('يوسف طارق','Youssef Tarek'),0,'2026-12-22',4,0],[N('كريم ماهر','Karim Maher'),3,'2026-12-28',10,1],[N('مازن فريد','Mazen Farid'),3,'2026-12-30',12,0],[N('شريف حمدي','Sherif Hamdy'),1,'2026-12-10',-8,1],[N('دينا مجدي','Dina Magdy'),0,'2026-12-05',-13,0],[N('عمرو نبيل','Amr Nabil'),4,'2026-11-29',-19,1]];
+const repViews={
+ re(i){const L2=reLines(i),r=sum(L2.rev.map(x=>x[1])),e=sum(L2.exp.map(x=>x[1])),rl=t('repLines'),mx=Math.max(...L2.rev.map(x=>x[1]),...L2.exp.map(x=>x[1]));
+  const bars=a=>a.map(([k,v])=>`<div class="row"><span>${rl[k]}</span><div class="track"><div class="fill" style="width:${v/mx*100}%"></div></div><span>${fmt(v)}</span></div>`).join('');
+  return `<div class="kpis"><div class="kpi"><small>${t('revenue')}</small><b>${fmt(r)}</b></div><div class="kpi"><small>${t('expenses')}</small><b>${fmt(e)}</b></div></div>
+  <h3 style="margin-top:14px">${t('revenue')}</h3><div class="bars rw">${bars(L2.rev)}</div><h3 style="margin-top:14px">${t('expenses')}</h3><div class="bars rw">${bars(L2.exp).replace(/class="fill"/g,'class="fill hot"')}</div>`},
+ pl(i){const d=plMonth(i,5),mx=Math.max(...[0,1,2,3,4,5].map(m=>plMonth(i,m).net));
+  return `<div class="scroll"><table class="pl"><thead><tr><th>${t('item')}</th><th>${t('months')[5]}</th></tr></thead><tbody>
+  <tr><td>${t('revenue')}</td><td>${fmt(d.rev)}</td></tr><tr><td>${t('coachCost')}</td><td class="neg">(${fmt(d.cc)})</td></tr>
+  <tr class="sub"><td>${t('grossP')}</td><td>${fmt(d.rev-d.cc)}</td></tr><tr><td>${t('opex')}</td><td class="neg">(${fmt(d.op)})</td></tr>
+  <tr class="tot"><td>${t('netP')} · ${t('margin')} ${d.mg}%</td><td>${fmt(d.net)}</td></tr></tbody></table></div>
+  <h3 style="margin-top:14px">${t('netP')}</h3><div class="bars rw">${[0,1,2,3,4,5].map(m=>{const x=plMonth(i,m);return `<div class="row"><span>${t('months')[m]}</span><div class="track"><div class="fill ${m===5?'hot':''}" style="width:${x.net/mx*100}%"></div></div><span>${fmt(x.net)}</span></div>`}).join('')}</div>`},
+ dbt(i){const rows=debtRows(i),tot=sum(rows.map(r=>r[1])),bk=[0,0,0];rows.forEach(r=>bk[r[2]<30?0:r[2]<=60?1:2]+=r[1]);
+  return `<div class="kpis">${t('aging').map((a,j)=>`<div class="kpi"><small>${a}</small><b class="${j===2?'neg':''}">${fmt(bk[j])}</b></div>`).join('')}</div>
+  <div class="scroll" style="margin-top:12px"><table class="stack"><thead><tr><th>${t('client')}</th><th>${t('debt')}</th><th>${t('age')}</th></tr></thead><tbody>
+  ${rows.slice().sort((a,b)=>b[2]-a[2]).map(r=>`<tr><td>${nm(r[0])}</td><td>${fmt(r[1])}</td><td class="${r[2]>60?'neg':''}">${r[2]} ${t('days')}</td></tr>`).join('')}
+  <tr class="tot"><td>${t('totalL')}</td><td>${fmt(tot)}</td><td></td></tr></tbody></table></div>`},
+ cp(i){const f=branches[i].rev[5]/262,rows=coachBase.map(([c,r,p])=>{const rv=Math.round(r*f/100)*100,du=Math.round(rv*0.4),pd=Math.min(du,Math.round(p*f/100)*100);return [c,rv,du,pd]});
+  return `<div class="scroll"><table class="stack pl"><thead><tr><th>${t('coach')}</th><th>${t('coachRev')}</th><th>${t('coachPct')}</th><th>${t('due')}</th><th>${t('paidC')}</th><th>${t('remain')}</th></tr></thead><tbody>
+  ${rows.map(([c,rv,du,pd])=>`<tr><td>${nm(coaches[c])}</td><td>${fmt(rv)}</td><td>40%</td><td>${fmt(du)}</td><td>${fmt(pd)}</td><td class="${du-pd?'neg':''}">${fmt(du-pd)}</td></tr>`).join('')}
+  <tr class="tot"><td>${t('totalL')}</td><td>${fmt(sum(rows.map(r=>r[1])))}</td><td></td><td>${fmt(sum(rows.map(r=>r[2])))}</td><td>${fmt(sum(rows.map(r=>r[3])))}</td><td>${fmt(sum(rows.map(r=>r[2]-r[3])))}</td></tr></tbody></table></div>`},
+ cmp(){const d=branches.map((b,i)=>({n:t('branches')[i],p:plMonth(i,5),a:b.active,r:renew[i],dbt:b.debt})),mx=Math.max(...d.map(x=>x.p.rev));
+  return `<div class="bars rw">${d.map(x=>`<div class="row"><span>${x.n}</span><div class="track"><div class="fill" style="width:${x.p.rev/mx*100}%"></div></div><span>${fmt(x.p.rev)}</span></div>`).join('')}</div>
+  <div class="scroll" style="margin-top:12px"><table class="stack"><thead><tr><th>${t('branchCol')}</th><th>${t('netP')}</th><th>${t('margin')}</th><th>${t('activeSubs')}</th><th>${t('renewRate')}</th><th>${t('debts')}</th></tr></thead><tbody>
+  ${d.map(x=>`<tr><td>${x.n}</td><td>${fmt(x.p.net)}</td><td>${x.p.mg}%</td><td>${x.a}</td><td>${x.r}%</td><td>${fmt(x.dbt)}</td></tr>`).join('')}</tbody></table></div>`},
+ exp(){return `<div class="scroll"><table class="stack"><thead><tr><th>${t('client')}</th><th>${t('pkg')}</th><th>${t('endDate')}</th><th>${t('status')}</th><th>${t('contacted')}</th></tr></thead><tbody>
+  ${expired.slice().sort((a,b)=>a[3]-b[3]).map(([n,pk,e,d,c])=>`<tr><td>${nm(n)}</td><td>${nm(packages[pk])}</td><td>${e}</td><td><span class="tag ${d<0?'t-w':'t-f'}">${d<0?t('expStatus').x:`${t('expStatus').s} ${d} ${t('days')}`}</span></td><td>${c?`<span class="tag t-ok">✓</span>`:t('notYet')}</td></tr>`).join('')}</tbody></table></div>`}
+};
 const views={
+ rep(){return `<div class="rsel">${Object.entries(t('reps')).map(([k,v])=>`<button data-rk="${k}" aria-pressed="${k===repK}">${v[0]}</button>`).join('')}</div>${repViews[repK](BI())}<p class="note">${t('decNote')}</p>`},
  dash(){
   const b=br(),max=Math.max(...b.rev),last=b.rev[5],prev=b.rev[4],ch=Math.round((last-prev)/prev*100);
   return `<div class="kpis">
@@ -445,9 +568,11 @@ function render(){
  if(cur==='chk')ckRows();
 }
 function useSession(c){if(c.left!==null){c.left=Math.max(0,c.left-1);if(c.left<=2&&c.st==='ok')c.st='w'}}
+const sv=d=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
+const ICO=[sv('<ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/>'),sv('<path d="M12 2l8 4v6c0 5-3.5 9-8 10-4.5-1-8-5-8-10V6z"/><path d="M9 12l2 2 4-4"/>'),sv('<path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5M12 7v5l3 3"/>'),sv('<rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/>'),sv('<path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><path d="M3 3l18 18"/>'),sv('<rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/><path d="M6 10v4M18 10v4"/>')];
 function applyLang(){
  document.documentElement.lang=L;document.documentElement.dir=L==='ar'?'rtl':'ltr';
- document.title=L==='ar'?'كيرلس جون | سيستم إدارة جيم':'Kerolos John | Gym management system';
+ document.title=L==='ar'?'كيرلس جون | نظام إدارة ورقابة مالية للجيم':'Kerolos John | Gym Management & Financial Control';
  document.querySelectorAll('[data-k]').forEach(e=>e.textContent=t(e.dataset.k));
  $('lang').textContent=t('langBtn');
  $('facts').innerHTML=t('facts').map(f=>`<span>${f}</span>`).join('');
@@ -458,7 +583,11 @@ function applyLang(){
  $('feat').innerHTML=t('feats').map(([h,p])=>`<div><h3>${h}</h3><p>${p}</p></div>`).join('');
  $('steps').innerHTML=t('steps').map(([h,p])=>`<div class="step"><h3>${h}</h3><p>${p}</p></div>`).join('');
  $('pains').innerHTML=t('pains').map(([a,b])=>`<div class="pain"><p class="pq">${a}</p><p>${b}</p></div>`).join('');
- const qb=$('q-br').selectedIndex,qn=$('q-now').selectedIndex;
+ const qb=$('q-br').selectedIndex,qn=$('q-now').selectedIndex,qw=$('q-where').selectedIndex,qt=$('q-when').selectedIndex;
+ $('q-where').innerHTML=t('whereOpts').map(x=>`<option>${x}</option>`).join('');$('q-where').selectedIndex=Math.max(0,qw);
+ $('q-when').innerHTML=t('whenOpts').map(x=>`<option>${x}</option>`).join('');$('q-when').selectedIndex=Math.max(0,qt);
+ $('rcards').innerHTML=Object.entries(t('reps')).map(([k,v])=>`<div class="rcard"><h3>${v[0]}</h3><p>${v[1]}</p><button class="btn o" data-open="${k}">${t('showRep')}</button></div>`).join('');
+ $('secs').innerHTML=t('secs').map(([h,p],j)=>`<div>${ICO[j]}<h3>${h}</h3><p>${p}</p></div>`).join('');
  $('q-br').innerHTML=t('brOpts').map(x=>`<option>${x}</option>`).join('');$('q-br').selectedIndex=Math.max(0,qb);
  $('q-now').innerHTML=t('nowOpts').map(x=>`<option>${x}</option>`).join('');$('q-now').selectedIndex=Math.max(0,qn);
  waLink();
@@ -468,19 +597,21 @@ function applyLang(){
 }
 function waLink(){
  const u='https://wa.me/201036236561?text=';
- $('q-send').href=u+encodeURIComponent(t('waMsg')($('q-gym').value.trim(),$('q-br').value,$('q-now').value));
- $('fab').href=u+encodeURIComponent(L==='ar'?'أهلاً كيرلس، شفت البورتفوليو وعايز أعرف تفاصيل سيستم الجيم.':"Hi Kerolos, I saw your portfolio and I'd like details about the gym system.");
+ $('q-send').href=u+encodeURIComponent(t('waMsg')($('q-name').value.trim(),$('q-gym').value.trim(),$('q-br').value,$('q-now').value,$('q-where').value,$('q-when').value));
+ $('fab').href=u+encodeURIComponent(L==='ar'?'أهلاً كيرلس، عايز أحجز Demo مجاني لنظام إدارة الجيم.':"Hi Kerolos, I'd like to book a free demo of the gym system.");
 }
 $('qf').addEventListener('input',waLink);$('qf').addEventListener('change',waLink);$('qf').addEventListener('submit',e=>e.preventDefault());
 $('lang').addEventListener('click',()=>{L=L==='ar'?'en':'ar';try{localStorage.setItem('pf-lang',L)}catch(e){}applyLang()});
 $('tabs').addEventListener('click',e=>{const b=e.target.closest('button[data-t]');if(b){cur=b.dataset.t;render()}});
 $('role').addEventListener('change',render);
 $('branch').addEventListener('change',render);
+$('rcards').addEventListener('click',e=>{const b=e.target.closest('[data-open]');if(b){$('role').value='m';cur='rep';repK=b.dataset.open;render();$('app').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'center'})}});
 $('rolecards').addEventListener('click',e=>{const b=e.target.closest('[data-role]');if(b){$('role').value=b.dataset.role;render();$('demo').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})}});
 $('view').addEventListener('input',e=>{if(e.target.id==='ck-q')ckRows();else if(cur==='inv')calc()});
 $('view').addEventListener('change',()=>{if(cur==='inv')calc()});
 $('view').addEventListener('click',e=>{
  const id=e.target.id;
+ const rk=e.target.closest('[data-rk]');if(rk){repK=rk.dataset.rk;render();return}
  if(id==='iv-save'){
   const {p,d,tt,pay}=calc(),m=$('iv-m'),lim=role()==='a'?10:50;
   if(d>lim){m.className='msg err';m.textContent=t('overLim')(d,lim);return}
@@ -500,6 +631,7 @@ $('view').addEventListener('click',e=>{
   useSession(c);ckRows();m.className='msg';m.textContent=t('checked')(nm(c.n),c.left)}
 });
 applyLang();
+window.__tour={set:(r,c,k,b)=>{if(b!=null)$('branch').value=b;$('role').value=r;cur=c;if(k)repK=k;render()},lang:l=>{L=l;applyLang()}};
 }
 </script>
 </body>
