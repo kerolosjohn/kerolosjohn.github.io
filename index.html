@@ -357,7 +357,7 @@ const views={
   <div class="scroll"><table class="stack"><thead><tr><th>${t('client')}</th><th>${t('pkg')}</th><th>${t('left')}</th><th>${t('lastVisit')}</th><th>${t('status')}</th></tr></thead><tbody>
   ${mine.map(c=>`<tr><td>${nm(c.n)}</td><td>${nm(packages[c.pk])}</td><td><div class="mini"><div class="track"><div class="fill ${c.left<=2?'hot':''}" style="width:${c.left/packages[c.pk].s*100}%"></div></div><span>${c.left}</span></div></td><td>${c.last}</td><td>${tag(c)}</td></tr>`).join('')}
   </tbody></table></div>
-  <p class="note"><b>${t('renewSoon')}:</b> ${mine.filter(c=>c.left<=2).map(c=>nm(c.n)).join('، ')}</p>`;
+  <p class="note"><b>${t('renewSoon')}:</b> ${mine.filter(c=>c.left<=2).map(c=>nm(c.n)).join(L==='ar'?'، ':', ')}</p>`;
  },
  cperf(){
   const max=ranking[0].p;
