@@ -101,7 +101,6 @@ input,select.f{font:16px Cairo,sans-serif;min-height:44px;border-radius:10px;bor
 .qf label{color:#51666a}
 .qf input,.qf select.f{background:#fff;color:#0c1b1e;border-color:#dfe7e8}
 .contact .qf .btn{background:var(--acc);color:#fff}
-.fab{position:fixed;bottom:16px;right:16px;z-index:9;display:flex;align-items:center;gap:8px;background:#25d366;color:#fff;text-decoration:none;font-weight:800;border-radius:999px;padding:0 18px;min-height:52px;box-shadow:0 8px 20px #0004}
 .proof{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:20px}
 .proof div{display:grid}
 .proof b{font-size:clamp(30px,4vw,44px);font-weight:800;color:var(--acc);line-height:1.1}
@@ -326,7 +325,6 @@ footer{background:var(--deep2);color:#9fb6ba;padding:20px max(5vw,16px);font-siz
   </form>
  </div>
 </section>
-<a class="fab" id="fab" href="https://wa.me/201036236561" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7a2.8 2.8 0 0 0 1.8-1.3 2.3 2.3 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3z"/></svg><span data-k="fab"></span></a>
 <footer><div class="wrap" data-k="footer"></div></footer>
 
 <script>
@@ -392,7 +390,7 @@ decNote:'أرقام ديسمبر 2026 بالجنيه، كلها وهمية.',
 secH:'داتا جيمك في أمان',secSub:'نفس الطريقة اللي النظام شغال بيها فعلاً، مش وعود.',
 secs:[['قاعدة بيانات خاصة بيك','داتا كل جيم في قاعدة بيانات لوحدها، مش متشاركة مع حد.'],['صلاحيات من قاعدة البيانات نفسها','الموظف اللي ملوش صلاحية مايقدرش يقرا الداتا حتى لو حاول، مش مجرد زرار مستخبي.'],['نسخة احتياطية أسبوعية','نسخة كاملة كل أسبوع على جهازك بصيغة Excel و SQL، والاسترجاع متجرّب.'],['دخول آمن واتصال مشفّر','كل موظف بحسابه وباسورده، والموقع كله HTTPS.'],['بيانات العملاء متخبية','رقم العميل وتفاصيله بتظهر بس للي شغله محتاجها.'],['فلوس الشيفت بتتسلّم','كل شيفت بيتقفل ويتأكد من شخص تاني قبل ما يتسلم للإدارة.']],
 qfSub:'نتقابل أونلاين أو في الجيم، وأوريك النظام على شغلك في 30 دقيقة ببلاش.',qName:'اسمك',qSoc:'لينك صفحة الجيم (إنستجرام أو فيسبوك)',qWhere:'الـ Demo يبقى',whereOpts:['أونلاين (زووم أو جوجل ميت)','في الجيم عندي'],qWhen:'الميعاد المناسب',whenOpts:['أقرب ميعاد متاح','الصبح','بعد الضهر','بالليل'],qfH:'احجز Demo مجاني لجيمك',qGym:'اسم الجيم',qBr:'عدد الفروع',qNow:'شغال حالياً على',brOpts:['فرع واحد','2 إلى 3 فروع','4 فروع أو أكتر'],nowOpts:['شيت إكسل أو جوجل شيت','دفاتر وورق','برنامج تاني مش مريحني','لسه بفتح الجيم'],
-waMsg:(nm,g,b,n,w,tm,so)=>`أهلاً كيرلس، عايز أحجز Demo مجاني للنظام.${nm?`\nالاسم: ${nm}`:''}${g?`\nالجيم: ${g}`:''}${so?`\nصفحة الجيم: ${so}`:''}\nعدد الفروع: ${b}\nشغالين حالياً على: ${n}\nالـ Demo: ${w}\nالميعاد: ${tm}`,fab:'عايز ديمو',
+waMsg:(nm,g,b,n,w,tm,so)=>`أهلاً كيرلس، عايز أحجز Demo مجاني للنظام.${nm?`\nالاسم: ${nm}`:''}${g?`\nالجيم: ${g}`:''}${so?`\nصفحة الجيم: ${so}`:''}\nعدد الفروع: ${b}\nشغالين حالياً على: ${n}\nالـ Demo: ${w}\nالميعاد: ${tm}`,
 contactH:'عايز سيستم زي ده لجيمك؟',contactP:'الديمو اللي فوق مجاني تجربه زي ما انت عايز. ابعتلي عدد الفروع وطريقة شغلك الحالية، وأعملك ديمو على أسعارك وباكدجاتك.',wa:'كلّمني واتساب',mail:'ابعتلي إيميل',waBlank:'رقم الواتساب',mailBlank:'الإيميل',waBtn:'احجز الـ Demo على واتساب',footer:'© 2026 كيرلس جون · كل الأسماء والأرقام في الديمو وهمية.'},
 en:{navFaq:'FAQ',shotAlt:'Screenshot:',
 caseH:'A real story: a 4-branch sports academy in Egypt',caseSub:'This system was built from real work inside a sports academy with four branches, each with its own prices and coaches. The academy\'s name and data are not shown here.',
@@ -451,7 +449,7 @@ decNote:'December 2026 figures in EGP, all fictional.',
 secH:'Your gym data stays safe',secSub:'This is how the system already works, not a promise.',
 secs:[['Your own database','Each gym\'s data lives in its own database, shared with no one.'],['Permissions in the database itself','Staff without a permission cannot read the data even if they try; it is not just a hidden button.'],['Weekly backup','A full copy every week on your own computer (Excel and SQL), with restore tested.'],['Secure logins, encrypted traffic','Every staff member has their own login, and the whole site runs on HTTPS.'],['Client details hidden','A client\'s phone and details show only to staff whose job needs them.'],['Shift cash handed over','Every shift is closed and confirmed by a second person before it goes to management.']],
 qfSub:'We meet online or at your gym, and I show you the system on your own setup in 30 minutes, free.',qName:'Your name',qSoc:'Gym page link (Instagram or Facebook)',qWhere:'Demo',whereOpts:['Online (Zoom or Google Meet)','At my gym'],qWhen:'Best time',whenOpts:['Earliest available','Morning','Afternoon','Evening'],qfH:'Book a free demo for your gym',qGym:'Gym name',qBr:'Branches',qNow:'Currently using',brOpts:['One branch','2 to 3 branches','4 or more'],nowOpts:['Excel or Google Sheets','Paper notebooks','Another app I\'m not happy with','Opening a new gym'],
-waMsg:(nm,g,b,n,w,tm,so)=>`Hi Kerolos, I'd like to book a free demo of the system.${nm?`\nName: ${nm}`:''}${g?`\nGym: ${g}`:''}${so?`\nGym page: ${so}`:''}\nBranches: ${b}\nCurrently using: ${n}\nDemo: ${w}\nTime: ${tm}`,fab:'Book a demo',
+waMsg:(nm,g,b,n,w,tm,so)=>`Hi Kerolos, I'd like to book a free demo of the system.${nm?`\nName: ${nm}`:''}${g?`\nGym: ${g}`:''}${so?`\nGym page: ${so}`:''}\nBranches: ${b}\nCurrently using: ${n}\nDemo: ${w}\nTime: ${tm}`,
 contactH:'Want a system like this for your gym?',contactP:'The demo above is free to try as much as you like. Send me your number of branches and how you work today, and I\'ll build you a demo on your own prices and packages.',wa:'Chat on WhatsApp',mail:'Send me an email',waBlank:'WhatsApp number',mailBlank:'Email address',waBtn:'Book the demo on WhatsApp',footer:'© 2026 Kerolos John · All names and numbers in the demo are fictional.'}};
 const t=k=>T[L][k];
 
@@ -660,7 +658,6 @@ function waLink(){
  const u='https://wa.me/201036236561?text=';
  $('q-send').href=u+encodeURIComponent(t('waMsg')($('q-name').value.trim(),$('q-gym').value.trim(),$('q-br').value,$('q-now').value,$('q-where').value,$('q-when').value,$('q-soc').value.trim()));
  $('c-wa').href=u+encodeURIComponent(L==='ar'?'أهلاً كيرلس، عايز أعرف تفاصيل أكتر عن نظام إدارة الجيم.':"Hi Kerolos, I'd like more details about the gym system.");
- $('fab').href=u+encodeURIComponent(L==='ar'?'أهلاً كيرلس، عايز ديمو لنظام إدارة الجيم.':"Hi Kerolos, I'd like to book a free demo of the gym system.");
 }
 $('qf').addEventListener('input',waLink);$('qf').addEventListener('change',waLink);$('qf').addEventListener('submit',e=>e.preventDefault());
 $('lang').addEventListener('click',()=>{L=L==='ar'?'en':'ar';try{localStorage.setItem('pf-lang',L)}catch(e){}applyLang()});
