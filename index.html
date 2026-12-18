@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>كيرلس جون | سيستم إدارة جيم</title>
-<meta name="claude:search" content="صفحة بورتفوليو شخصية لمحاسب ومطوّر بيعمل سيستم إدارة جيمات وفروع رياضية. فيها ديمو تفاعلي ببيانات وهمية: لوحة المدير، فاتورة جديدة، تسجيل حضور، والعملاء، مع تبديل الصلاحيات. شكلها لاندنج بيج عربي بألوان تيل غامق وبرتقالي. Gym management system portfolio, SaaS demo.">
+<meta name="claude:search" content="Bilingual Arabic and English portfolio page for a freelance builder of gym and sports-club management systems. It has an interactive demo with fictional data for four roles: manager dashboard, branch admin invoicing and check-in, a coach page with schedule and ranking, and a client membership page. Dark teal and orange landing page, like a SaaS product site.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
@@ -95,46 +95,85 @@ footer{background:var(--deep2);color:#9fb6ba;padding:20px max(5vw,16px);font-siz
 @media(max-width:860px){.hero .wrap,.about{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}.row{grid-template-columns:5.5em minmax(0,1fr) 5.5em}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+
+.lang{font:700 14px Cairo,sans-serif;min-height:40px;padding:0 14px;border-radius:8px;border:2px solid #ffffff55;background:transparent;color:#fff;cursor:pointer}
+.btn.sm{min-height:36px;padding:0 12px;font-size:14px}
+.btn.o{background:transparent;color:var(--ink);border:2px solid var(--line);margin-top:auto}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.roles{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin-top:26px}
+.rc{background:var(--card);border-radius:14px;padding:18px;display:flex;flex-direction:column;gap:10px}
+.rc p{color:var(--mute)}
+.who{margin:0 0 12px}
+.sched{display:grid;gap:8px;margin-top:12px}
+.slot{display:grid;grid-template-columns:4em minmax(0,1fr) auto;gap:10px;align-items:center;background:var(--panel);border-radius:12px;padding:10px 12px}
+.slot small{color:var(--mute)}
+.slot.done{opacity:.65}
+.tm{color:var(--acc)}
+.mini{display:grid;grid-template-columns:minmax(40px,90px) auto;gap:6px;align-items:center}
+.mini .track{height:10px}
+.phone{max-width:330px;margin-inline:auto;display:grid;gap:10px}
+.mcard{background:var(--deep);color:#fff;border-radius:18px;padding:18px;display:grid;gap:8px}
+.mcard small{color:#cfe3e6}
+.ring{--p:50;width:130px;height:130px;border-radius:50%;margin:6px auto;display:grid;place-items:center;background:conic-gradient(var(--acc) calc(var(--p)*1%),#ffffff22 0)}
+.ring>div{width:100px;height:100px;border-radius:50%;background:var(--deep);display:grid;place-items:center;text-align:center;align-content:center}
+.ring b{font-size:32px;line-height:1}
+.mrow{display:flex;justify-content:space-between;gap:10px;border-top:1px solid #ffffff22;padding-top:6px;font-size:14px}
+.btn.wide{width:100%}
+.rate{text-align:center;display:grid;gap:4px;color:var(--mute)}
+.star{font-size:26px;background:none;border:0;color:var(--line);cursor:pointer;min-width:44px;min-height:44px}
+.star.on{color:var(--acc)}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px}
+.vis{list-style:none;padding:0;margin:8px 0 0}
+.vis li{display:flex;justify-content:space-between;border-bottom:1px solid var(--line);padding:8px 0;font-size:14px}
+.vis span{color:var(--mute)}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
 <body>
-<nav><div class="wrap"><b>كيرلس جون</b><a href="#demo">الديمو</a><a href="#features">المميزات</a><a href="#process">طريقة الشغل</a><a href="#contact">تواصل</a></div></nav>
+<nav><div class="wrap"><b data-k="name"></b><a href="#demo" data-k="navDemo"></a><a href="#features" data-k="navFeat"></a><a href="#process" data-k="navProc"></a><a href="#contact" data-k="navContact"></a><button id="lang" class="lang" aria-label="Language"></button></div></nav>
 
 <header class="hero band" id="demo">
  <div class="wrap">
   <div>
-   <h1>سيستم إدارة جيم متفصّل على مقاس شغلك</h1>
-   <p class="lead">أنا كيرلس، محاسب ومدير حسابات بشتغل جوه مجال الجيمات والفروع الرياضية. بنيت سيستم كامل بيشغّل الفواتير والحضور والاشتراكات والمدربين والصلاحيات لأكتر من فرع، وبعمله لأصحاب الجيمات اللي لسه شغالين على شيتات ودفاتر.</p>
-   <div class="facts"><span>أكتر من فرع بأسعار مختلفة</span><span>صلاحيات لكل موظف</span><span>يشتغل من الموبايل</span><span>تقارير للمدير</span></div>
-   <div class="cta"><a class="btn a" href="#contact">اطلب ديمو لجيمك</a><a class="btn g" href="#features">شوف المميزات</a></div>
+   <h1 data-k="h1"></h1>
+   <p class="lead" data-k="lead"></p>
+   <div class="facts" id="facts"></div>
+   <div class="cta"><a class="btn a" href="#contact" data-k="cta1"></a><a class="btn g" href="#roles" data-k="cta2"></a></div>
   </div>
   <div>
-   <div class="app" aria-label="ديمو السيستم">
+   <div class="app" id="app">
     <div class="bar"><span class="logo">GymDesk</span>
-     <select id="branch" aria-label="الفرع"><option value="0">فرع المعادي</option><option value="1">فرع التجمع</option><option value="2">فرع زايد</option></select>
+     <select id="branch" aria-label="Branch"></select>
      <span class="sp"></span>
-     <select id="role" aria-label="الدخول كـ"><option value="m">المدير</option><option value="a">أدمن الفرع</option><option value="c">المدرب</option></select>
+     <select id="role" aria-label="Role"></select>
     </div>
     <div class="tabs" role="tablist" id="tabs"></div>
     <div class="view" id="view"></div>
    </div>
-   <p class="note" style="color:#cfe3e6">ديمو تفاعلي ببيانات وأسماء وهمية بالكامل. جرّب تغيّر الفرع أو نوع الدخول.</p>
+   <p class="note" style="color:#cfe3e6" data-k="demoNote"></p>
   </div>
  </div>
 </header>
 
+<section class="band alt" id="roles">
+ <div class="wrap">
+  <h2 data-k="rolesH"></h2>
+  <p class="sec-sub" data-k="rolesSub"></p>
+  <div class="roles" id="rolecards"></div>
+ </div>
+</section>
+
 <section class="band" id="features">
  <div class="wrap">
-  <h2>كل اللي الجيم محتاجه في مكان واحد</h2>
-  <p class="sec-sub">المميزات دي شغالة فعلاً في السيستم اللي بنيته، ونقدر نختار منها اللي يناسب حجم جيمك.</p>
+  <h2 data-k="featH"></h2>
+  <p class="sec-sub" data-k="featSub"></p>
   <div class="feat" id="feat"></div>
  </div>
 </section>
 
 <section class="band alt" id="process">
  <div class="wrap">
-  <h2>من الشيت للسيستم في خطوات واضحة</h2>
+  <h2 data-k="procH"></h2>
   <div class="steps" id="steps"></div>
  </div>
 </section>
@@ -142,17 +181,12 @@ footer{background:var(--deep2);color:#9fb6ba;padding:20px max(5vw,16px);font-siz
 <section class="band" id="about">
  <div class="wrap about">
   <div>
-   <h2>ليه محاسب هو اللي يبني السيستم؟</h2>
-   <p class="sec-sub">لأن أغلب مشاكل الجيمات بتبان في الحسابات: حصص متسجلة غلط، خصومات من غير موافقة، فلوس متحصلتش، وتقفيل شهر بياخد أيام. أنا بقفل فروع كل شهر، فبعرف السيستم لازم يطلّع إيه في الآخر.</p>
+   <h2 data-k="aboutH"></h2>
+   <p class="sec-sub" data-k="aboutP"></p>
   </div>
   <div>
-   <h3>اللي هتلاقيه معايا</h3>
-   <ul>
-    <li>بفهم شغل الريسيبشن والمدربين والحسابات من جوه، مش من برا.</li>
-    <li>كل خطوة بتتجرب ببيانات تجريبية الأول قبل ما داتا عملائك تتنقل.</li>
-    <li>داتا كل جيم في قاعدة بيانات خاصة بيه، ونسخة احتياطية أسبوعية.</li>
-    <li>دعم شهري بعد التسليم للتعديلات والإضافات.</li>
-   </ul>
+   <h3 data-k="aboutH3"></h3>
+   <ul id="aboutList"></ul>
   </div>
  </div>
 </section>
@@ -160,94 +194,209 @@ footer{background:var(--deep2);color:#9fb6ba;padding:20px max(5vw,16px);font-siz
 <section class="band contact" id="contact">
  <div class="wrap">
   <div>
-   <h2>عايز سيستم زي ده لجيمك؟</h2>
-   <p>ابعتلي عدد الفروع وطريقة شغلك الحالية، وأعملك ديمو على أسعارك وباكدجاتك.</p>
-   <p style="margin-top:14px">واتساب: <span class="blank">رقم الواتساب</span><br>إيميل: <span class="blank">الإيميل</span></p>
+   <h2 data-k="contactH"></h2>
+   <p data-k="contactP"></p>
+   <p style="margin-top:14px"><span data-k="wa"></span>: <span class="blank" data-k="waBlank"></span><br><span data-k="mail"></span>: <span class="blank" data-k="mailBlank"></span></p>
   </div>
-  <a class="btn" href="#demo">جرّب الديمو تاني</a>
+  <a class="btn" href="#demo" data-k="again"></a>
  </div>
 </section>
-<footer><div class="wrap">© 2026 كيرلس جون · كل الأسماء والأرقام في الديمو وهمية.</div></footer>
+<footer><div class="wrap" data-k="footer"></div></footer>
 
 <script>
 {
 const $=i=>document.getElementById(i);
-const fmt=n=>n.toLocaleString('en-US')+' ج.م';
-const branches=[
- {name:'فرع المعادي',rev:[182,205,198,231,244,262],active:412,visits:96,debt:18400},
- {name:'فرع التجمع',rev:[121,138,150,147,169,181],active:286,visits:71,debt:9200},
- {name:'فرع زايد',rev:[64,72,81,95,104,118],active:173,visits:44,debt:5600}];
-const months=['يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
+let L='ar';
+try{L=localStorage.getItem('pf-lang')||'ar'}catch(e){}
+const T={
+ar:{name:'كيرلس جون',navDemo:'الديمو',navFeat:'المميزات',navProc:'طريقة الشغل',navContact:'تواصل',langBtn:'English',
+h1:'سيستم إدارة جيم متفصّل على مقاس شغلك',
+lead:'أنا كيرلس، محاسب ومدير حسابات بشتغل جوه مجال الجيمات والفروع الرياضية. بنيت سيستم كامل بيشغّل الفواتير والحضور والاشتراكات والمدربين والصلاحيات لأكتر من فرع، وبعمله لأصحاب الجيمات اللي لسه شغالين على شيتات ودفاتر.',
+facts:['أكتر من فرع بأسعار مختلفة','صلاحيات لكل موظف','صفحة للمدرب وصفحة للعميل','يشتغل من الموبايل'],
+cta1:'اطلب ديمو لجيمك',cta2:'شوف كل دور بيشوف إيه',demoNote:'ديمو تفاعلي ببيانات وأسماء وهمية بالكامل. غيّر "الدخول كـ" تشوف شاشة المدير أو الأدمن أو المدرب أو العميل.',
+roleNames:{m:'المدير',a:'أدمن الفرع',c:'المدرب',u:'العميل'},
+tabs:{dash:'لوحة المدير',inv:'فاتورة جديدة',chk:'تسجيل حضور',cli:'العملاء',cday:'يومي',cmine:'عملائي',cperf:'أدائي',ucard:'اشتراكي',uhist:'زياراتي وفواتيري'},
+branches:['فرع المعادي','فرع التجمع','فرع زايد'],cur:'ج.م',k:'ألف',
+months:['يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'],
+revDec:'إيراد ديسمبر',vsNov:'عن نوفمبر',activeSubs:'اشتراكات سارية',todayVisits:'حضور النهارده',debts:'مديونيات على العملاء',revTitle:'الإيراد الشهري',
+client:'العميل',pkg:'الباكدج',coach:'المدرب',disc:'خصم %',paid:'المدفوع',totalAfter:'الإجمالي بعد الخصم',save:'حفظ الفاتورة',restDebt:'الباقي يتسجل مديونية: ',fullPaid:'مدفوع بالكامل',
+limA:'أدمن الفرع حد الخصم بتاعه 10%، أكتر من كده محتاج موافقة المدير.',limM:'المدير خصمه مفتوح لحد 50%.',
+overLim:(d,l)=>`الخصم ${d}% أكبر من حدك (${l}%). اتبعت طلب موافقة للمدير.`,savedInv:(n,t)=>`اتحفظت فاتورة ${n}: ${t}. افتح "العملاء" تشوف التحديث.`,
+search:'ابحث بالاسم أو التليفون',searchPh:'مثلاً كريم أو 0122',left:'الحصص الباقية',checkin:'سجّل حضور',frozen:'فريز',noRes:'مفيش نتايج',open:'مفتوح',
+noLeft:n=>`${n} خلّص حصصه، محتاج يجدد.`,checked:(n,l)=>`اتسجل حضور ${n}${l!=null?`، باقي ${l} حصص`:''}.`,
+sessions:'الحصص',ends:'الانتهاء',debt:'المديونية',status:'الحالة',st:{ok:'ساري',w:'قرب يخلص',f:'فريز'},
+coachAs:'داخل كـ كابتن عمر. المدرب بيشوف عملاءه بس، من غير أي أرقام فلوس.',
+todaySess:'حصص النهارده',time:'الميعاد',done:'تمّت',markDone:'حضر',sessDone:'اتسجلت الحصة',
+mySess:'حصص الشهر',myRating:'تقييم العملاء',myPoints:'النقط',myRank:'ترتيبي في الفرع',ofN:'من',renewSoon:'محتاجين تجديد قريب',lastVisit:'آخر زيارة',
+rankTitle:'ترتيب المدربين هذا الشهر',pts:'نقطة',
+clientAs:'داخل كـ أحمد سامي. العميل بيشوف اشتراكه هو بس من موبايله.',
+hello:'أهلاً أحمد',sessLeft:'حصة باقية من',validTill:'ساري لحد',yourCoach:'مدربك',balance:'رصيدك',freezeBtn:'اطلب فريز أسبوع',freezeDone:'اتبعت طلب الفريز للفرع، وهيتمد تاريخ الانتهاء بعد الموافقة.',
+nextSess:'الحصة الجاية',rateCoach:'قيّم مدربك',thanks:'شكراً على تقييمك!',
+visits:'آخر الزيارات',invoices:'الفواتير',date:'التاريخ',amount:'المبلغ',kind:'النوع',
+rolesH:'كل دور بيشوف اللي يخصه بس',rolesSub:'نفس السيستم، بس كل واحد بيدخل يلاقي الشاشة اللي محتاجها. دوس على أي دور تجربه في الديمو فوق.',
+roleCards:{m:['كل الفروع، الإيرادات، المديونيات، التارجت، والمقارنة بين الفروع، وتعديل الأسعار والصلاحيات.'],a:['فواتير وحضور وفريز وعملاء فرعه بس، بحد خصم ميقدرش يعديه من غير موافقة.'],c:['جدول حصصه النهارده، عملاءه والحصص الباقية لكل واحد، تقييمه ونقطه وترتيبه، من غير أي فلوس.'],u:['حصصه الباقية وتاريخ الانتهاء ومدربه وفواتيره وزياراته، ويطلب فريز ويقيّم المدرب من موبايله.']},
+tryRole:'جرّب الشاشة',
+featH:'كل اللي الجيم محتاجه في مكان واحد',featSub:'المميزات دي شغالة فعلاً في السيستم اللي بنيته، ونقدر نختار منها اللي يناسب حجم جيمك.',
+feats:[['فواتير واشتراكات','باكدجات بالحصص أو بالمدة، خصومات بحدود لكل موظف، وتسجيل الباقي مديونية تلقائي.'],['حضور سريع','بحث بالاسم أو التليفون، خصم الحصة فوراً، وتنبيه لما الاشتراك يقرب يخلص.'],['فريز وتجديدات','إيقاف الاشتراك ومد تاريخ الانتهاء، ومتابعة اللي محتاج يجدد.'],['أكتر من فرع','لكل فرع أسعاره ومدربينه، والمدير يشوف كل الفروع ويقارن بينهم.'],['صلاحيات لكل دور','المدير، أدمن الفرع، المدرب، والعميل، كل واحد يشوف اللي يخصه بس.'],['المدربين','عملاء كل مدرب، حضوره، تقييماته، ونقط وترتيب للتحفيز.'],['الشيفتات والعهدة','تسليم واستلام الشيفت، النثريات، ومطابقة الكاش آخر اليوم.'],['تارجت وتقارير','تارجت شهري لكل فرع وموظف، ومبيعات وإيرادات ومديونيات في تقارير جاهزة.'],['حساب للعميل','العميل يشوف حصصه وتاريخ انتهائه وفواتيره ورصيده من موبايله.']],
+procH:'من الشيت للسيستم في خطوات واضحة',
+steps:[['نقعد نفهم شغلك','الباكدجات والأسعار والفروع وطريقة الريسيبشن والحسابات.'],['ديمو على أسعارك','تجرب السيستم ببيانات تجريبية قبل ما تقرر.'],['ننقل الداتا','العملاء والاشتراكات والأرصدة، ونطابقها مع الشيت القديم.'],['تدريب وتشغيل','الفريق يشتغل على السيستم والشيت جنبه لحد ما الأرقام تتطابق.'],['دعم شهري','تعديلات وإضافات ونسخ احتياطية بعد التسليم.']],
+aboutH:'ليه محاسب هو اللي يبني السيستم؟',aboutP:'لأن أغلب مشاكل الجيمات بتبان في الحسابات: حصص متسجلة غلط، خصومات من غير موافقة، فلوس متحصلتش، وتقفيل شهر بياخد أيام. أنا بقفل فروع كل شهر، فبعرف السيستم لازم يطلّع إيه في الآخر.',
+aboutH3:'اللي هتلاقيه معايا',about:['بفهم شغل الريسيبشن والمدربين والحسابات من جوه، مش من برا.','كل خطوة بتتجرب ببيانات تجريبية الأول قبل ما داتا عملائك تتنقل.','داتا كل جيم في قاعدة بيانات خاصة بيه، ونسخة احتياطية أسبوعية.','دعم شهري بعد التسليم للتعديلات والإضافات.'],
+contactH:'عايز سيستم زي ده لجيمك؟',contactP:'ابعتلي عدد الفروع وطريقة شغلك الحالية، وأعملك ديمو على أسعارك وباكدجاتك.',wa:'واتساب',mail:'إيميل',waBlank:'رقم الواتساب',mailBlank:'الإيميل',again:'جرّب الديمو تاني',footer:'© 2026 كيرلس جون · كل الأسماء والأرقام في الديمو وهمية.'},
+en:{name:'Kerolos John',navDemo:'Demo',navFeat:'Features',navProc:'How I work',navContact:'Contact',langBtn:'عربي',
+h1:'A gym management system built around how you work',
+lead:"I'm Kerolos, an accountant and head of accounts working inside the gym and sports-club business. I built a full system that runs invoicing, check-ins, memberships, coaches and permissions across several branches, and I build it for gym owners who still run on spreadsheets and notebooks.",
+facts:['Multiple branches, own prices','Permissions per staff member','Coach and client pages','Works on mobile'],
+cta1:'Get a demo for your gym',cta2:'See what each role gets',demoNote:'Interactive demo with entirely fictional names and numbers. Switch "Log in as" to see the manager, admin, coach or client screens.',
+roleNames:{m:'Manager',a:'Branch admin',c:'Coach',u:'Client'},
+tabs:{dash:'Dashboard',inv:'New invoice',chk:'Check-in',cli:'Clients',cday:'My day',cmine:'My clients',cperf:'My stats',ucard:'My membership',uhist:'Visits & invoices'},
+branches:['Maadi branch','New Cairo branch','Zayed branch'],cur:'EGP',k:'k',
+months:['Jul','Aug','Sep','Oct','Nov','Dec'],
+revDec:'December revenue',vsNov:'vs November',activeSubs:'Active memberships',todayVisits:'Visits today',debts:'Client balances due',revTitle:'Monthly revenue',
+client:'Client',pkg:'Package',coach:'Coach',disc:'Discount %',paid:'Paid',totalAfter:'Total after discount',save:'Save invoice',restDebt:'Remaining recorded as debt: ',fullPaid:'Paid in full',
+limA:'Branch admins can give up to 10%. More needs manager approval.',limM:'Managers can give up to 50%.',
+overLim:(d,l)=>`A ${d}% discount is over your ${l}% limit. An approval request was sent to the manager.`,savedInv:(n,t)=>`Invoice saved for ${n}: ${t}. Open "Clients" to see the update.`,
+search:'Search by name or phone',searchPh:'e.g. Karim or 0122',left:'Sessions left',checkin:'Check in',frozen:'Frozen',noRes:'No results',open:'Open',
+noLeft:n=>`${n} has no sessions left and needs to renew.`,checked:(n,l)=>`${n} checked in${l!=null?`, ${l} sessions left`:''}.`,
+sessions:'Sessions',ends:'Ends',debt:'Balance due',status:'Status',st:{ok:'Active',w:'Ending soon',f:'Frozen'},
+coachAs:'Logged in as Coach Omar. Coaches see only their own clients, with no money figures.',
+todaySess:"Today's sessions",time:'Time',done:'Done',markDone:'Attended',sessDone:'Session recorded',
+mySess:'Sessions this month',myRating:'Client rating',myPoints:'Points',myRank:'My rank in branch',ofN:'of',renewSoon:'Need renewing soon',lastVisit:'Last visit',
+rankTitle:'Coach ranking this month',pts:'pts',
+clientAs:'Logged in as Ahmed Samy. Clients see only their own membership, on their phone.',
+hello:'Hi Ahmed',sessLeft:'sessions left of',validTill:'Valid until',yourCoach:'Your coach',balance:'Balance',freezeBtn:'Request a 1-week freeze',freezeDone:'Freeze request sent to the branch. Your end date moves once it is approved.',
+nextSess:'Next session',rateCoach:'Rate your coach',thanks:'Thanks for your rating!',
+visits:'Recent visits',invoices:'Invoices',date:'Date',amount:'Amount',kind:'Type',
+rolesH:'Every role sees only what it needs',rolesSub:'One system, and each person lands on the screen they need. Pick a role to try it in the demo above.',
+roleCards:{m:['All branches, revenue, balances due, targets and branch comparison, plus prices and permissions.'],a:['Invoices, check-ins, freezes and clients for their own branch, with a discount limit they cannot pass without approval.'],c:["Today's schedule, their clients and sessions left, their rating, points and rank. No money at all."],u:['Sessions left, end date, coach, invoices and visits, plus freeze requests and coach rating from their phone.']},
+tryRole:'Try this screen',
+featH:'Everything a gym needs in one place',featSub:'These features already run in the system I built, and we pick the ones that fit the size of your gym.',
+feats:[['Invoices & memberships','Session or time-based packages, discount limits per staff member, and unpaid amounts recorded as debt automatically.'],['Fast check-in','Search by name or phone, deduct the session instantly, and get warned when a membership is about to end.'],['Freezes & renewals','Pause a membership and extend its end date, and follow up on who needs to renew.'],['Multiple branches','Each branch has its own prices and coaches; the manager sees and compares all of them.'],['Role permissions','Manager, branch admin, coach and client each see only what concerns them.'],['Coaches','Each coach\'s clients, attendance, ratings, plus points and ranking for motivation.'],['Shifts & cash','Shift handovers, petty cash and end-of-day cash matching.'],['Targets & reports','Monthly targets per branch and employee, with ready sales, revenue and debt reports.'],['Client account','Clients see their sessions, end date, invoices and balance on their phone.']],
+procH:'From spreadsheet to system in clear steps',
+steps:[['Understand your setup','Packages, prices, branches, and how reception and accounts work.'],['Demo on your prices','Try the system with sample data before you decide.'],['Move your data','Clients, memberships and balances, matched against the old sheet.'],['Training & go-live','Your team runs the system with the sheet alongside until the numbers match.'],['Monthly support','Changes, additions and backups after handover.']],
+aboutH:'Why have an accountant build it?',aboutP:"Because most gym problems show up in the numbers: sessions logged wrong, discounts without approval, uncollected payments, and a month-end close that takes days. I close branches every month, so I know what the system has to produce in the end.",
+aboutH3:'What you get working with me',about:['I know reception, coaching and accounts work from the inside.','Every step is tested on sample data before your client data moves.','Each gym gets its own database and a weekly backup.','Monthly support after handover for changes and additions.'],
+contactH:'Want a system like this for your gym?',contactP:'Send me your number of branches and how you work today, and I\'ll build you a demo on your own prices and packages.',wa:'WhatsApp',mail:'Email',waBlank:'WhatsApp number',mailBlank:'Email address',again:'Try the demo again',footer:'© 2026 Kerolos John · All names and numbers in the demo are fictional.'}};
+const t=k=>T[L][k];
+const fmt=n=>L==='ar'?n.toLocaleString('en-US')+' '+t('cur'):t('cur')+' '+n.toLocaleString('en-US');
+const nm=o=>o[L];
+const branches=[{rev:[182,205,198,231,244,262],active:412,visits:96,debt:18400},{rev:[121,138,150,147,169,181],active:286,visits:71,debt:9200},{rev:[64,72,81,95,104,118],active:173,visits:44,debt:5600}];
 const packages=[
- {n:'جيم شهر',p:900,s:null},{n:'جيم 3 شهور',p:2400,s:null},{n:'برايفت 12 حصة',p:3600,s:12},{n:'برايفت 24 حصة',p:6600,s:24},{n:'سباحة 8 حصص',p:1400,s:8}];
-const coaches=['كابتن عمر','كابتن ندى','كابتن يوسف','كابتن مريم'];
+ {ar:'جيم شهر',en:'Gym, 1 month',p:900,s:null,m:1},{ar:'جيم 3 شهور',en:'Gym, 3 months',p:2400,s:null,m:3},{ar:'برايفت 12 حصة',en:'Private, 12 sessions',p:3600,s:12,m:1},{ar:'برايفت 24 حصة',en:'Private, 24 sessions',p:6600,s:24,m:2},{ar:'سباحة 8 حصص',en:'Swimming, 8 sessions',p:1400,s:8,m:1}];
+const coaches=[{ar:'كابتن عمر',en:'Coach Omar'},{ar:'كابتن ندى',en:'Coach Nada'},{ar:'كابتن يوسف',en:'Coach Youssef'},{ar:'كابتن مريم',en:'Coach Mariam'}];
+const N=(ar,en)=>({ar,en});
 let clients=[
- {n:'أحمد سامي',ph:'0100 555 0141',pk:'برايفت 12 حصة',c:'كابتن عمر',left:7,end:'2027-01-20',debt:0,st:'ok'},
- {n:'منة الله خالد',ph:'0111 555 0187',pk:'جيم 3 شهور',c:'-',left:null,end:'2027-02-03',debt:600,st:'ok'},
- {n:'كريم ماهر',ph:'0122 555 0119',pk:'برايفت 24 حصة',c:'كابتن ندى',left:2,end:'2026-12-28',debt:0,st:'w'},
- {n:'سلمى عادل',ph:'0155 555 0163',pk:'سباحة 8 حصص',c:'كابتن مريم',left:5,end:'2027-01-11',debt:0,st:'f'},
- {n:'يوسف طارق',ph:'0101 555 0172',pk:'جيم شهر',c:'-',left:null,end:'2026-12-22',debt:0,st:'w'},
- {n:'هنا وليد',ph:'0114 555 0128',pk:'برايفت 12 حصة',c:'كابتن عمر',left:10,end:'2027-02-14',debt:1200,st:'ok'}];
-const stName={ok:['ساري','t-ok'],w:['قرب يخلص','t-w'],f:['فريز','t-f']};
-const tabs=[
- {id:'dash',t:'لوحة المدير',roles:'m'},
- {id:'inv',t:'فاتورة جديدة',roles:'ma'},
- {id:'chk',t:'تسجيل حضور',roles:'mac'},
- {id:'cli',t:'العملاء',roles:'mac'}];
+ {n:N('أحمد سامي','Ahmed Samy'),ph:'0100 555 0141',pk:2,c:0,left:7,end:'2027-01-20',debt:0,st:'ok',last:'2026-12-17'},
+ {n:N('منة الله خالد','Menna Khaled'),ph:'0111 555 0187',pk:1,c:-1,left:null,end:'2027-02-03',debt:600,st:'ok',last:'2026-12-18'},
+ {n:N('كريم ماهر','Karim Maher'),ph:'0122 555 0119',pk:3,c:1,left:2,end:'2026-12-28',debt:0,st:'w',last:'2026-12-16'},
+ {n:N('سلمى عادل','Salma Adel'),ph:'0155 555 0163',pk:4,c:3,left:5,end:'2027-01-11',debt:0,st:'f',last:'2026-12-02'},
+ {n:N('يوسف طارق','Youssef Tarek'),ph:'0101 555 0172',pk:0,c:-1,left:null,end:'2026-12-22',debt:0,st:'w',last:'2026-12-15'},
+ {n:N('هنا وليد','Hana Walid'),ph:'0114 555 0128',pk:2,c:0,left:10,end:'2027-02-14',debt:1200,st:'ok',last:'2026-12-18'},
+ {n:N('مازن فريد','Mazen Farid'),ph:'0106 555 0135',pk:3,c:0,left:1,end:'2026-12-30',debt:0,st:'w',last:'2026-12-14'},
+ {n:N('ليلى حسن','Laila Hassan'),ph:'0127 555 0190',pk:2,c:0,left:9,end:'2027-01-29',debt:0,st:'ok',last:'2026-12-17'}];
+const stCls={ok:'t-ok',w:'t-w',f:'t-f'};
+let today=[{time:'08:00',ci:0,done:true},{time:'10:30',ci:5,done:false},{time:'17:00',ci:6,done:false},{time:'19:30',ci:7,done:false}];
+const ranking=[{c:1,p:412},{c:0,p:388},{c:3,p:301},{c:2,p:264}];
+let clientState={freeze:false,rated:0};
+const visits=['2026-12-17','2026-12-15','2026-12-12','2026-12-10','2026-12-08'];
+const invs=[{d:'2026-11-20',pk:2,a:3600},{d:'2026-10-18',pk:2,a:3240},{d:'2026-09-15',pk:0,a:900}];
+const tabs=[{id:'dash',r:'m'},{id:'inv',r:'ma'},{id:'chk',r:'ma'},{id:'cli',r:'ma'},{id:'cday',r:'c'},{id:'cmine',r:'c'},{id:'cperf',r:'c'},{id:'ucard',r:'u'},{id:'uhist',r:'u'}];
 let cur='dash';
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-function role(){return $('role').value}
-function br(){return branches[+$('branch').value]}
+const role=()=>$('role').value,br=()=>branches[+$('branch').value];
+const left=c=>c.left??t('open');
+const tag=c=>`<span class="tag ${stCls[c.st]}">${t('st')[c.st]}</span>`;
 function drawTabs(){
  const r=role();
- if(!tabs.find(t=>t.id===cur).roles.includes(r))cur=tabs.find(t=>t.roles.includes(r)).id;
- $('tabs').innerHTML=tabs.map(t=>`<button role="tab" data-t="${t.id}" aria-selected="${t.id===cur}" ${t.roles.includes(r)?'':'disabled title="مش متاح للصلاحية دي"'}>${t.t}</button>`).join('');
+ if(!tabs.find(x=>x.id===cur).r.includes(r))cur=tabs.find(x=>x.r.includes(r)).id;
+ $('tabs').innerHTML=tabs.filter(x=>x.r.includes(r)).map(x=>`<button role="tab" data-t="${x.id}" aria-selected="${x.id===cur}">${t('tabs')[x.id]}</button>`).join('');
 }
 const views={
  dash(){
   const b=br(),max=Math.max(...b.rev),last=b.rev[5],prev=b.rev[4],ch=Math.round((last-prev)/prev*100);
   return `<div class="kpis">
-   <div class="kpi"><small>إيراد ديسمبر</small><b>${fmt(last*1000)}</b><small>${ch>=0?'+':''}${ch}% عن نوفمبر</small></div>
-   <div class="kpi"><small>اشتراكات سارية</small><b>${b.active}</b></div>
-   <div class="kpi"><small>حضور النهارده</small><b>${b.visits}</b></div>
-   <div class="kpi"><small>مديونيات على العملاء</small><b>${fmt(b.debt)}</b></div></div>
-   <h3 style="margin-top:16px">الإيراد الشهري، ${b.name} (بالألف)</h3>
-   <div class="bars">${b.rev.map((v,i)=>`<div class="row"><span>${months[i]}</span><div class="track"><div class="fill ${i===5?'hot':''}" style="width:${v/max*100}%"></div></div><span>${v} ألف</span></div>`).join('')}</div>`;
+   <div class="kpi"><small>${t('revDec')}</small><b>${fmt(last*1000)}</b><small>+${ch}% ${t('vsNov')}</small></div>
+   <div class="kpi"><small>${t('activeSubs')}</small><b>${b.active}</b></div>
+   <div class="kpi"><small>${t('todayVisits')}</small><b>${b.visits}</b></div>
+   <div class="kpi"><small>${t('debts')}</small><b>${fmt(b.debt)}</b></div></div>
+   <h3 style="margin-top:16px">${t('revTitle')}, ${t('branches')[+$('branch').value]}</h3>
+   <div class="bars">${b.rev.map((v,i)=>`<div class="row"><span>${t('months')[i]}</span><div class="track"><div class="fill ${i===5?'hot':''}" style="width:${v/max*100}%"></div></div><span>${v}${L==='ar'?' ':''}${t('k')}</span></div>`).join('')}</div>`;
  },
  inv(){
   return `<form class="inv" id="invf">
-   <label>العميل<select class="f" id="iv-c">${clients.map((c,i)=>`<option value="${i}">${esc(c.n)}</option>`).join('')}</select></label>
-   <label>الباكدج<select class="f" id="iv-p">${packages.map((p,i)=>`<option value="${i}">${p.n} · ${fmt(p.p)}</option>`).join('')}</select></label>
-   <label>المدرب<select class="f" id="iv-k"><option>-</option>${coaches.map(c=>`<option>${c}</option>`).join('')}</select></label>
-   <label>خصم %<input id="iv-d" type="number" min="0" max="50" value="0" inputmode="numeric"></label>
-   <label>المدفوع<input id="iv-pay" type="number" min="0" inputmode="numeric"></label>
+   <label>${t('client')}<select class="f" id="iv-c">${clients.map((c,i)=>`<option value="${i}">${nm(c.n)}</option>`).join('')}</select></label>
+   <label>${t('pkg')}<select class="f" id="iv-p">${packages.map((p,i)=>`<option value="${i}">${nm(p)} · ${fmt(p.p)}</option>`).join('')}</select></label>
+   <label>${t('coach')}<select class="f" id="iv-k"><option value="-1">-</option>${coaches.map((c,i)=>`<option value="${i}">${nm(c)}</option>`).join('')}</select></label>
+   <label>${t('disc')}<input id="iv-d" type="number" min="0" max="50" value="0" inputmode="numeric"></label>
+   <label>${t('paid')}<input id="iv-pay" type="number" min="0" inputmode="numeric"></label>
   </form>
-  <div class="total"><div><small style="color:var(--mute)">الإجمالي بعد الخصم</small><br><b id="iv-t"></b><br><small id="iv-r" style="color:var(--mute)"></small></div><button class="btn a" id="iv-save">حفظ الفاتورة</button></div>
+  <div class="total"><div><small style="color:var(--mute)">${t('totalAfter')}</small><br><b id="iv-t"></b><br><small id="iv-r" style="color:var(--mute)"></small></div><button class="btn a" id="iv-save">${t('save')}</button></div>
   <div class="msg" id="iv-m" role="status"></div>
-  <p class="note">${role()==='a'?'أدمن الفرع حد الخصم بتاعه 10%، أكتر من كده محتاج موافقة المدير.':'المدير خصمه مفتوح لحد 50%.'}</p>`;
+  <p class="note">${role()==='a'?t('limA'):t('limM')}</p>`;
  },
  chk(){
-  return `<label>ابحث بالاسم أو التليفون<input id="ck-q" placeholder="مثلاً كريم أو 0122" autocomplete="off"></label>
-  <div class="scroll" style="margin-top:12px"><table class="stack"><thead><tr><th>العميل</th><th>الباكدج</th><th>الحصص الباقية</th><th></th></tr></thead><tbody id="ck-b"></tbody></table></div>
+  return `<label>${t('search')}<input id="ck-q" placeholder="${t('searchPh')}" autocomplete="off"></label>
+  <div class="scroll" style="margin-top:12px"><table class="stack"><thead><tr><th>${t('client')}</th><th>${t('pkg')}</th><th>${t('left')}</th><th></th></tr></thead><tbody id="ck-b"></tbody></table></div>
   <div class="msg" id="ck-m" role="status"></div>`;
  },
  cli(){
-  const r=role(),list=r==='c'?clients.filter(c=>c.c==='كابتن عمر'):clients;
-  return `${r==='c'?'<p class="note" style="margin:0 0 10px">داخل كـ كابتن عمر: بتشوف عملاءك بس ومن غير أي فلوس.</p>':''}
-  <div class="scroll"><table class="stack"><thead><tr><th>العميل</th><th>الباكدج</th><th>الحصص</th><th>الانتهاء</th>${r==='c'?'':'<th>المديونية</th>'}<th>الحالة</th></tr></thead><tbody>
-  ${list.map(c=>`<tr><td>${esc(c.n)}</td><td>${esc(c.pk)}</td><td>${c.left??'مفتوح'}</td><td>${c.end}</td>${r==='c'?'':`<td>${c.debt?fmt(c.debt):'-'}</td>`}<td><span class="tag ${stName[c.st][1]}">${stName[c.st][0]}</span></td></tr>`).join('')}
+  return `<div class="scroll"><table class="stack"><thead><tr><th>${t('client')}</th><th>${t('pkg')}</th><th>${t('sessions')}</th><th>${t('ends')}</th><th>${t('debt')}</th><th>${t('status')}</th></tr></thead><tbody>
+  ${clients.map(c=>`<tr><td>${nm(c.n)}</td><td>${nm(packages[c.pk])}</td><td>${left(c)}</td><td>${c.end}</td><td>${c.debt?fmt(c.debt):'-'}</td><td>${tag(c)}</td></tr>`).join('')}
   </tbody></table></div>`;
+ },
+ cday(){
+  const d=today.filter(x=>x.done).length;
+  return `<p class="note who">${t('coachAs')}</p>
+  <div class="kpis"><div class="kpi"><small>${t('todaySess')}</small><b>${d} / ${today.length}</b></div><div class="kpi"><small>${t('mySess')}</small><b>${61+d}</b></div></div>
+  <div class="sched">${today.map((x,i)=>{const c=clients[x.ci];return `<div class="slot ${x.done?'done':''}"><b class="tm">${x.time}</b><div><b>${nm(c.n)}</b><br><small>${nm(packages[c.pk])} · ${t('left')}: ${left(c)}</small></div>${x.done?`<span class="tag t-ok">${t('done')}</span>`:`<button class="btn a sm" data-sess="${i}">${t('markDone')}</button>`}</div>`}).join('')}</div>
+  <div class="msg" id="cd-m" role="status"></div>`;
+ },
+ cmine(){
+  const mine=clients.filter(c=>c.c===0);
+  return `<p class="note who">${t('coachAs')}</p>
+  <div class="scroll"><table class="stack"><thead><tr><th>${t('client')}</th><th>${t('pkg')}</th><th>${t('left')}</th><th>${t('lastVisit')}</th><th>${t('status')}</th></tr></thead><tbody>
+  ${mine.map(c=>`<tr><td>${nm(c.n)}</td><td>${nm(packages[c.pk])}</td><td><div class="mini"><div class="track"><div class="fill ${c.left<=2?'hot':''}" style="width:${c.left/packages[c.pk].s*100}%"></div></div><span>${c.left}</span></div></td><td>${c.last}</td><td>${tag(c)}</td></tr>`).join('')}
+  </tbody></table></div>
+  <p class="note"><b>${t('renewSoon')}:</b> ${mine.filter(c=>c.left<=2).map(c=>nm(c.n)).join('، ')}</p>`;
+ },
+ cperf(){
+  const max=ranking[0].p;
+  return `<p class="note who">${t('coachAs')}</p>
+  <div class="kpis"><div class="kpi"><small>${t('myRating')}</small><b>4.8 / 5</b></div><div class="kpi"><small>${t('myPoints')}</small><b>388</b></div><div class="kpi"><small>${t('myRank')}</small><b>2 ${t('ofN')} 4</b></div></div>
+  <h3 style="margin-top:16px">${t('rankTitle')}</h3>
+  <div class="bars">${ranking.map(r=>`<div class="row"><span>${nm(coaches[r.c])}</span><div class="track"><div class="fill ${r.c===0?'hot':''}" style="width:${r.p/max*100}%"></div></div><span>${r.p} ${t('pts')}</span></div>`).join('')}</div>`;
+ },
+ ucard(){
+  const c=clients[0],tot=packages[c.pk].s,pct=c.left/tot*100;
+  return `<p class="note who">${t('clientAs')}</p>
+  <div class="phone"><div class="mcard">
+   <small>${t('hello')}</small><h3>${nm(packages[c.pk])}</h3>
+   <div class="ring" style="--p:${pct}"><div><b>${c.left}</b><small>${t('sessLeft')} ${tot}</small></div></div>
+   <div class="mrow"><span>${t('validTill')}</span><b>${clientState.freeze?'2027-01-27':c.end}</b></div>
+   <div class="mrow"><span>${t('yourCoach')}</span><b>${nm(coaches[c.c])}</b></div>
+   <div class="mrow"><span>${t('nextSess')}</span><b>2026-12-19 · 08:00</b></div>
+   <div class="mrow"><span>${t('balance')}</span><b>${fmt(0)}</b></div>
+  </div>
+  <button class="btn a wide" id="u-freeze" ${clientState.freeze?'disabled':''}>${t('freezeBtn')}</button>
+  <div class="msg" id="u-m" role="status">${clientState.freeze?t('freezeDone'):''}</div>
+  <div class="rate"><small>${t('rateCoach')}</small><div>${[1,2,3,4,5].map(i=>`<button class="star ${i<=clientState.rated?'on':''}" data-star="${i}" aria-label="${i}">★</button>`).join('')}</div>${clientState.rated?`<small>${t('thanks')}</small>`:''}</div>
+  </div>`;
+ },
+ uhist(){
+  return `<p class="note who">${t('clientAs')}</p>
+  <div class="two"><div><h3>${t('visits')}</h3><ul class="vis">${visits.map(v=>`<li>${v}<span>${nm(coaches[0])}</span></li>`).join('')}</ul></div>
+  <div><h3>${t('invoices')}</h3><div class="scroll"><table><thead><tr><th>${t('date')}</th><th>${t('kind')}</th><th>${t('amount')}</th></tr></thead><tbody>${invs.map(i=>`<tr><td>${i.d}</td><td>${nm(packages[i.pk])}</td><td>${fmt(i.a)}</td></tr>`).join('')}</tbody></table></div></div></div>`;
  }};
 function calc(){
- const p=packages[+$('iv-p').value],d=Math.max(0,+$('iv-d').value||0),t=Math.round(p.p*(1-d/100)),pay=$('iv-pay').value===''?t:+$('iv-pay').value;
- $('iv-t').textContent=fmt(t);
- $('iv-r').textContent=pay<t?'الباقي يتسجل مديونية: '+fmt(t-pay):'مدفوع بالكامل';
- return {p,d,t,pay};
+ const p=packages[+$('iv-p').value],d=Math.max(0,+$('iv-d').value||0),tt=Math.round(p.p*(1-d/100)),pay=$('iv-pay').value===''?tt:+$('iv-pay').value;
+ $('iv-t').textContent=fmt(tt);
+ $('iv-r').textContent=pay<tt?t('restDebt')+fmt(tt-pay):t('fullPaid');
+ return {p,d,tt,pay};
 }
 function ckRows(){
- const q=$('ck-q').value.trim().replace(/\s/g,'');
- const list=clients.map((c,i)=>[c,i]).filter(([c])=>!q||c.n.includes(q)||c.ph.replace(/\s/g,'').includes(q));
- $('ck-b').innerHTML=list.map(([c,i])=>`<tr><td>${esc(c.n)}</td><td>${esc(c.pk)}</td><td>${c.left??'مفتوح'}</td><td><button class="btn a" style="min-height:36px;padding:0 12px;font-size:14px" data-ck="${i}" ${c.st==='f'?'disabled':''}>${c.st==='f'?'فريز':'سجّل حضور'}</button></td></tr>`).join('')||'<tr><td colspan="4">مفيش نتايج</td></tr>';
+ const q=$('ck-q').value.trim().replace(/\s/g,'').toLowerCase();
+ const list=clients.map((c,i)=>[c,i]).filter(([c])=>!q||c.n.ar.includes(q)||c.n.en.toLowerCase().includes(q)||c.ph.replace(/\s/g,'').includes(q));
+ $('ck-b').innerHTML=list.map(([c,i])=>`<tr><td>${nm(c.n)}</td><td>${nm(packages[c.pk])}</td><td>${left(c)}</td><td><button class="btn a sm" data-ck="${i}" ${c.st==='f'?'disabled':''}>${c.st==='f'?t('frozen'):t('checkin')}</button></td></tr>`).join('')||`<tr><td colspan="4">${t('noRes')}</td></tr>`;
 }
 function render(){
  drawTabs();
@@ -255,45 +404,50 @@ function render(){
  if(cur==='inv')calc();
  if(cur==='chk')ckRows();
 }
-$('tabs').addEventListener('click',e=>{const b=e.target.closest('button[data-t]');if(b&&!b.disabled){cur=b.dataset.t;render()}});
+function useSession(c){if(c.left!==null){c.left=Math.max(0,c.left-1);if(c.left<=2&&c.st==='ok')c.st='w'}}
+function applyLang(){
+ document.documentElement.lang=L;document.documentElement.dir=L==='ar'?'rtl':'ltr';
+ document.title=L==='ar'?'كيرلس جون | سيستم إدارة جيم':'Kerolos John | Gym management system';
+ document.querySelectorAll('[data-k]').forEach(e=>e.textContent=t(e.dataset.k));
+ $('lang').textContent=t('langBtn');
+ $('facts').innerHTML=t('facts').map(f=>`<span>${f}</span>`).join('');
+ const b=$('branch').value||'0',r=$('role').value||'m';
+ $('branch').innerHTML=t('branches').map((x,i)=>`<option value="${i}">${x}</option>`).join('');$('branch').value=b;
+ $('role').innerHTML=Object.entries(t('roleNames')).map(([k,v])=>`<option value="${k}">${v}</option>`).join('');$('role').value=r;
+ $('rolecards').innerHTML=Object.entries(t('roleNames')).map(([k,v])=>`<div class="rc"><h3>${v}</h3><p>${t('roleCards')[k][0]}</p><button class="btn o" data-role="${k}">${t('tryRole')}</button></div>`).join('');
+ $('feat').innerHTML=t('feats').map(([h,p])=>`<div><h3>${h}</h3><p>${p}</p></div>`).join('');
+ $('steps').innerHTML=t('steps').map(([h,p])=>`<div class="step"><h3>${h}</h3><p>${p}</p></div>`).join('');
+ $('aboutList').innerHTML=t('about').map(x=>`<li>${x}</li>`).join('');
+ render();
+}
+$('lang').addEventListener('click',()=>{L=L==='ar'?'en':'ar';try{localStorage.setItem('pf-lang',L)}catch(e){}applyLang()});
+$('tabs').addEventListener('click',e=>{const b=e.target.closest('button[data-t]');if(b){cur=b.dataset.t;render()}});
 $('role').addEventListener('change',render);
 $('branch').addEventListener('change',render);
+$('rolecards').addEventListener('click',e=>{const b=e.target.closest('[data-role]');if(b){$('role').value=b.dataset.role;render();$('demo').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})}});
 $('view').addEventListener('input',e=>{if(e.target.id==='ck-q')ckRows();else if(cur==='inv')calc()});
-$('view').addEventListener('change',e=>{if(cur==='inv')calc()});
+$('view').addEventListener('change',()=>{if(cur==='inv')calc()});
 $('view').addEventListener('click',e=>{
- if(e.target.id==='iv-save'){
-  const {p,d,t,pay}=calc(),m=$('iv-m'),lim=role()==='a'?10:50;
-  if(d>lim){m.className='msg err';m.textContent=`الخصم ${d}% أكبر من حدك (${lim}%). اتبعت طلب موافقة للمدير.`;return}
+ const id=e.target.id;
+ if(id==='iv-save'){
+  const {p,d,tt,pay}=calc(),m=$('iv-m'),lim=role()==='a'?10:50;
+  if(d>lim){m.className='msg err';m.textContent=t('overLim')(d,lim);return}
   const c=clients[+$('iv-c').value];
-  c.pk=p.n;c.left=p.s;c.st='ok';c.debt+=Math.max(0,t-pay);const k=$('iv-k').value;if(k!=='-')c.c=k;
-  const e2=new Date();e2.setMonth(e2.getMonth()+(p.n.includes('3 شهور')?3:1));
+  c.pk=packages.indexOf(p);c.left=p.s;c.st='ok';c.debt+=Math.max(0,tt-pay);const k=+$('iv-k').value;if(k>=0)c.c=k;
+  const e2=new Date();e2.setMonth(e2.getMonth()+p.m);
   c.end=`${e2.getFullYear()}-${String(e2.getMonth()+1).padStart(2,'0')}-${String(e2.getDate()).padStart(2,'0')}`;
-  m.className='msg';m.textContent=`اتحفظت فاتورة ${c.n}: ${fmt(t)}. افتح "العملاء" تشوف التحديث.`;
+  m.className='msg';m.textContent=t('savedInv')(nm(c.n),fmt(tt));return;
  }
+ if(id==='u-freeze'){clientState.freeze=true;render();return}
+ const st=e.target.closest('[data-star]');if(st){clientState.rated=+st.dataset.star;render();return}
+ const s=e.target.closest('[data-sess]');
+ if(s){const x=today[+s.dataset.sess],c=clients[x.ci];x.done=true;useSession(c);render();$('cd-m').textContent=`${t('sessDone')}: ${nm(c.n)}`;return}
  const b=e.target.closest('[data-ck]');
- if(b){const c=clients[+b.dataset.ck];
-  if(c.left!==null){if(c.left<=0){$('ck-m').className='msg err';$('ck-m').textContent=`${c.n} خلّص حصصه، محتاج يجدد.`;return}c.left--;if(c.left<=2)c.st='w'}
-  ckRows();$('ck-m').className='msg';$('ck-m').textContent=`اتسجل حضور ${c.n}${c.left!==null?`، باقي ${c.left} حصص`:''}.`}
+ if(b){const c=clients[+b.dataset.ck],m=$('ck-m');
+  if(c.left===0){m.className='msg err';m.textContent=t('noLeft')(nm(c.n));return}
+  useSession(c);ckRows();m.className='msg';m.textContent=t('checked')(nm(c.n),c.left)}
 });
-const feats=[
- ['فواتير واشتراكات','باكدجات بالحصص أو بالمدة، خصومات بحدود لكل موظف، وتسجيل الباقي مديونية تلقائي.'],
- ['حضور سريع','بحث بالاسم أو التليفون، خصم الحصة فوراً، وتنبيه لما الاشتراك يقرب يخلص.'],
- ['فريز وتجديدات','إيقاف الاشتراك ومد تاريخ الانتهاء، ومتابعة اللي محتاج يجدد.'],
- ['أكتر من فرع','لكل فرع أسعاره ومدربينه، والمدير يشوف كل الفروع ويقارن بينهم.'],
- ['صلاحيات لكل دور','المدير، أدمن الفرع، المدرب، والعميل، كل واحد يشوف اللي يخصه بس.'],
- ['المدربين','عملاء كل مدرب، حضوره، تقييماته، ونقط وترتيب للتحفيز.'],
- ['الشيفتات والعهدة','تسليم واستلام الشيفت، النثريات، ومطابقة الكاش آخر اليوم.'],
- ['تارجت وتقارير','تارجت شهري لكل فرع وموظف، ومبيعات وإيرادات ومديونيات في تقارير جاهزة.'],
- ['حساب للعميل','العميل يشوف حصصه وتاريخ انتهائه وفواتيره ورصيده من موبايله.']];
-$('feat').innerHTML=feats.map(([h,p])=>`<div><h3>${h}</h3><p>${p}</p></div>`).join('');
-const steps=[
- ['نقعد نفهم شغلك','الباكدجات والأسعار والفروع وطريقة الريسيبشن والحسابات.'],
- ['ديمو على أسعارك','تجرب السيستم ببيانات تجريبية قبل ما تقرر.'],
- ['ننقل الداتا','العملاء والاشتراكات والأرصدة، ونطابقها مع الشيت القديم.'],
- ['تدريب وتشغيل','الفريق يشتغل على السيستم والشيت جنبه لحد ما الأرقام تتطابق.'],
- ['دعم شهري','تعديلات وإضافات ونسخ احتياطية بعد التسليم.']];
-$('steps').innerHTML=steps.map(([h,p])=>`<div class="step"><h3>${h}</h3><p>${p}</p></div>`).join('');
-render();
+applyLang();
 }
 </script>
 </body>
