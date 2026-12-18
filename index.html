@@ -146,12 +146,8 @@ footer{background:var(--deep2);color:#9fb6ba;padding:20px max(5vw,16px);font-siz
 .plan.hot{border-color:var(--acc)}
 .plan .badge{position:absolute;top:-13px;inset-inline-start:16px;background:var(--acc);color:#fff;font-size:13px;font-weight:700;border-radius:999px;padding:2px 12px}
 .plan .from{color:var(--mute);font-size:14px}
-.plan .amt{font-size:30px;font-weight:800;line-height:1.1}
-.plan .amt small{font-size:15px;font-weight:600;color:var(--mute)}
-.plan .setup{font-size:14px;color:var(--mute)}
 .plan ul{margin:4px 0 8px;padding-inline-start:20px;color:var(--mute)}
 .plan .btn{margin-top:auto}
-.ph{display:inline-block;min-width:3.5em;border-bottom:2px dashed var(--acc);color:var(--acc)}
 .case{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:start;margin-top:24px}
 .ba{display:grid;gap:12px}
 .ba div{background:var(--card);border-radius:14px;padding:16px}
@@ -355,15 +351,15 @@ const $=i=>document.getElementById(i);
 let L='ar';
 try{L=localStorage.getItem('pf-lang')||'ar'}catch(e){}
 const T={
-ar:{navPrice:'الأسعار',navFaq:'أسئلة شائعة',shotAlt:'صورة شاشة',
-priceH:'باقات على قد جيمك',priceSub:'رسوم تركيب مرة واحدة (إعداد السيستم ونقل الداتا وتدريب الفريق)، وبعدها اشتراك شهري صغير فيه الاستضافة والدعم والنسخ الاحتياطي.',
-from:'تبدأ من',perMonth:'شهرياً',setupL:'تركيب مرة واحدة',popular:'الأكتر طلباً',planCta:'احجز Demo',
+ar:{navPrice:'الباقات',navFaq:'أسئلة شائعة',shotAlt:'صورة شاشة',
+priceH:'اختار الباقة اللي على قد جيمك',priceSub:'كل باقة بتتظبط على عدد فروعك وطريقة شغلك. اطلب عرض سعر على واتساب، وأبعتلك التفاصيل على مقاس جيمك.',
+popular:'مقترحة',planCta:'اطلب عرض سعر',quoteMsg:h=>`أهلاً كيرلس، عايز عرض سعر لباقة "${h}" لنظام إدارة الجيم.`,
 plans:[['فرع واحد','لجيم أو أكاديمية بفرع واحد',['فواتير واشتراكات وحضور','صفحة للمدرب وصفحة للعميل','تقارير الإيراد والمديونيات','نسخة احتياطية أسبوعية']],['2 إلى 3 فروع','لما تبقى محتاج تشوف كل فرع لوحده وكلهم مع بعض',['كل اللي في باقة الفرع الواحد','أسعار ومدربين لكل فرع','مقارنة أداء الفروع','قفل الشيفت ومطابقة الكاش']],['4 فروع أو أكتر','لمجموعات الجيمات والأكاديميات الكبيرة',['كل اللي في باقة 2 إلى 3 فروع','صلاحيات مفصّلة لكل وظيفة','تارجت لكل فرع وموظف','أولوية في الدعم والتعديلات']]],
-priceNote:'السعر النهائي بيتحدد بعد ما نفهم شغلك في الـ Demo، حسب عدد الفروع والمستخدمين.',
+priceNote:'الـ Demo مجاني، وبعده تقرر.',
 caseH:'قصة حقيقية: أكاديمية رياضية بـ 4 فروع في مصر',caseSub:'السيستم ده متبني من شغل حقيقي جوه أكاديمية رياضية بأربع فروع، كل فرع بأسعاره ومدربينه. اسم الأكاديمية وبياناتها مش هتظهر هنا.',
 caseBA:[['قبل السيستم',['شيت إكسل منفصل لكل فرع، وواتساب لتسجيل الحضور','خصومات بتطلع من غير موافقة','تقفيل الشهر بيستنى تجميع الشيتات من الفروع']],['بعد السيستم',['شاشة واحدة لكل الفروع: إيراد ومديونيات واشتراكات','كل موظف ليه حد خصم وصلاحيات محددة','التقارير جاهزة لكل فرع في أي وقت']]],
-caseStats:()=>[['4','فروع، كل فرع بأسعاره ومدربينه'],[num(CASE.members),'عضو مسجّل على السيستم'],[CASE.closeBefore==null||CASE.closeAfter==null?`${num(CASE.closeBefore)} ← ${num(CASE.closeAfter)}`:`${CASE.closeBefore} ← ${CASE.closeAfter}`,'أيام تقفيل الشهر، قبل وبعد'],['48','صلاحية بيتحكم فيها صاحب الشغل']],
-caseNote:'الأرقام من الأكاديمية نفسها، من غير أي بيانات عملاء.',
+caseStats:()=>[['4','فروع، كل فرع بأسعاره ومدربينه'],['4','شاشات لأدوار مختلفة: مدير وأدمن فرع ومدرب وعميل'],['+300','اختبار آلي قبل أي تحديث'],['48','صلاحية بيتحكم فيها صاحب الشغل']],
+caseNote:'مفيش أي بيانات عملاء أو أرقام مالية حقيقية في الصفحة.',
 faqH:'أسئلة شائعة',
 faqs:[['محتاج أشتري أجهزة أو أسطّب برنامج؟','لأ. السيستم أونلاين، بيفتح من المتصفح على أي كمبيوتر أو موبايل موجود عندك.'],['الداتا بتاعتي ولا بتاعتك؟','بتاعتك. كل جيم ليه قاعدة بيانات خاصة، وبتاخد نسخة كاملة كل أسبوع على جهازك بصيغة Excel و SQL.'],['ممكن ننقل الداتا اللي على الإكسل؟','أيوه. بننقل العملاء والاشتراكات والأرصدة ونطابقها مع الشيت القديم قبل ما نشتغل.'],['ينفع أبدأ بفرع واحد وأزوّد بعدين؟','أيوه. تبدأ بالفرع اللي عايزه، وتضيف فروع في أي وقت على نفس السيستم.'],['الموظفين هيعرفوا يشتغلوا عليه؟','بدرّب الفريق بنفسي، والشيت بيفضل شغال جنب السيستم لحد ما الأرقام تتطابق.'],['لو احتجت تعديل بعد التسليم؟','فيه دعم شهري للتعديلات والإضافات، وتقدر تكلمني على واتساب في أي وقت.']],
 name:'كيرلس جون',navDemo:'الديمو',navFeat:'المميزات',navRep:'التقارير المالية',navProc:'طريقة الشغل',navContact:'تواصل',langBtn:'English',
@@ -418,15 +414,15 @@ secs:[['قاعدة بيانات خاصة بيك','داتا كل جيم في قا
 qfSub:'نتقابل أونلاين أو في الجيم، وأوريك النظام على شغلك في 30 دقيقة ببلاش.',qName:'اسمك',qSoc:'لينك صفحة الجيم (إنستجرام أو فيسبوك)',qWhere:'الـ Demo يبقى',whereOpts:['أونلاين (زووم أو جوجل ميت)','في الجيم عندي'],qWhen:'الميعاد المناسب',whenOpts:['أقرب ميعاد متاح','الصبح','بعد الضهر','بالليل'],qfH:'احجز Demo مجاني لجيمك',qGym:'اسم الجيم',qBr:'عدد الفروع',qNow:'شغال حالياً على',brOpts:['فرع واحد','2 إلى 3 فروع','4 فروع أو أكتر'],nowOpts:['شيت إكسل أو جوجل شيت','دفاتر وورق','برنامج تاني مش مريحني','لسه بفتح الجيم'],
 waMsg:(nm,g,b,n,w,tm,so)=>`أهلاً كيرلس، عايز أحجز Demo مجاني للنظام.${nm?`\nالاسم: ${nm}`:''}${g?`\nالجيم: ${g}`:''}${so?`\nصفحة الجيم: ${so}`:''}\nعدد الفروع: ${b}\nشغالين حالياً على: ${n}\nالـ Demo: ${w}\nالميعاد: ${tm}`,fab:'عايز ديمو',
 contactH:'عايز سيستم زي ده لجيمك؟',contactP:'الديمو اللي فوق مجاني تجربه زي ما انت عايز. ابعتلي عدد الفروع وطريقة شغلك الحالية، وأعملك ديمو على أسعارك وباكدجاتك.',wa:'كلّمني واتساب',mail:'ابعتلي إيميل',waBlank:'رقم الواتساب',mailBlank:'الإيميل',waBtn:'احجز الـ Demo على واتساب',footer:'© 2026 كيرلس جون · كل الأسماء والأرقام في الديمو وهمية.'},
-en:{navPrice:'Pricing',navFaq:'FAQ',shotAlt:'Screenshot:',
-priceH:'Plans that fit your gym',priceSub:'A one-time setup fee (system setup, data migration and staff training), then a small monthly fee that covers hosting, support and backups.',
-from:'Starting from',perMonth:'month',setupL:'One-time setup',popular:'Most popular',planCta:'Book a demo',
+en:{navPrice:'Plans',navFaq:'FAQ',shotAlt:'Screenshot:',
+priceH:'Pick the plan that fits your gym',priceSub:'Every plan is set up around your branches and the way you work. Ask for a quote on WhatsApp and I\'ll send details for your gym.',
+popular:'Recommended',planCta:'Get a quote',quoteMsg:h=>`Hi Kerolos, I'd like a quote for the "${h}" plan of the gym system.`,
 plans:[['One branch','For a single-branch gym or academy',['Invoices, memberships and check-ins','Coach and client pages','Revenue and balances-due reports','Weekly backup']],['2 to 3 branches','When you need every branch on its own and all of them together',['Everything in One branch','Prices and coaches per branch','Branch comparison','Shift close and cash matching']],['4 branches or more','For gym groups and large academies',['Everything in 2 to 3 branches','Detailed permissions per job role','Targets per branch and employee','Priority support and changes']]],
-priceNote:'The final price is set after the demo, based on your branches and number of users.',
+priceNote:'The demo is free, then you decide.',
 caseH:'A real story: a 4-branch sports academy in Egypt',caseSub:'This system was built from real work inside a sports academy with four branches, each with its own prices and coaches. The academy\'s name and data are not shown here.',
 caseBA:[['Before',['A separate Excel sheet per branch, and WhatsApp for check-ins','Discounts given without approval','Month-end close waiting on sheets from every branch']],['After',['One screen for all branches: revenue, balances due and memberships','Each staff member has a discount limit and set permissions','Reports ready for every branch at any time']]],
-caseStats:()=>[['4','branches, each with its own prices and coaches'],[num(CASE.members),'members on the system'],[CASE.closeBefore==null||CASE.closeAfter==null?`${num(CASE.closeBefore)} → ${num(CASE.closeAfter)}`:`${CASE.closeBefore} → ${CASE.closeAfter}`,'days to close the month, before and after'],['48','permissions the owner controls']],
-caseNote:'Figures come from the academy itself, with no client data.',
+caseStats:()=>[['4','branches, each with its own prices and coaches'],['4','role screens: manager, branch admin, coach and client'],['300+','automated tests before every update'],['48','permissions the owner controls']],
+caseNote:'No client data or real financial figures appear on this page.',
 faqH:'Frequently asked questions',
 faqs:[['Do I need to buy hardware or install software?','No. The system is online and opens in the browser on any computer or phone you already have.'],['Who owns the data?','You do. Each gym has its own database, and you get a full copy every week on your computer as Excel and SQL.'],['Can you move the data from our Excel sheets?','Yes. We move clients, memberships and balances and match them against the old sheet before going live.'],['Can I start with one branch and add more later?','Yes. Start with the branch you want and add branches any time on the same system.'],['Will my staff manage to use it?','I train the team myself, and the sheet keeps running next to the system until the numbers match.'],['What if I need changes after handover?','Monthly support covers changes and additions, and you can reach me on WhatsApp any time.']],
 name:'Kerolos John',navDemo:'Demo',navFeat:'Features',navRep:'Financial reports',navProc:'How I work',navContact:'Contact',langBtn:'عربي',
@@ -482,11 +478,7 @@ qfSub:'We meet online or at your gym, and I show you the system on your own setu
 waMsg:(nm,g,b,n,w,tm,so)=>`Hi Kerolos, I'd like to book a free demo of the system.${nm?`\nName: ${nm}`:''}${g?`\nGym: ${g}`:''}${so?`\nGym page: ${so}`:''}\nBranches: ${b}\nCurrently using: ${n}\nDemo: ${w}\nTime: ${tm}`,fab:'Book a demo',
 contactH:'Want a system like this for your gym?',contactP:'The demo above is free to try as much as you like. Send me your number of branches and how you work today, and I\'ll build you a demo on your own prices and packages.',wa:'Chat on WhatsApp',mail:'Send me an email',waBlank:'WhatsApp number',mailBlank:'Email address',waBtn:'Book the demo on WhatsApp',footer:'© 2026 Kerolos John · All names and numbers in the demo are fictional.'}};
 const t=k=>T[L][k];
-// === اكتب الأسعار والأرقام هنا. أي قيمة null بتظهر كخانة فاضية لازم تتملي قبل النشر ===
-const PRICE={monthly:[null,null,null],setup:[null,null,null]}; // بالجنيه: [فرع واحد, 2-3 فروع, 4 فروع أو أكتر]
-const CASE={members:null,closeBefore:null,closeAfter:null}; // عدد الأعضاء، أيام تقفيل الشهر قبل وبعد
-const PH='<span class="ph">___</span>';
-const num=v=>v==null?PH:Number(v).toLocaleString('en-US');
+
 const fmt=n=>L==='ar'?n.toLocaleString('en-US')+' '+t('cur'):t('cur')+' '+n.toLocaleString('en-US');
 const nm=o=>o[L];
 const branches=[{rev:[182,205,198,231,244,262],active:412,visits:96,debt:18400},{rev:[121,138,150,147,169,181],active:286,visits:71,debt:9200},{rev:[64,72,81,95,104,118],active:173,visits:44,debt:5600}];
@@ -681,7 +673,7 @@ function applyLang(){
  $('q-now').innerHTML=t('nowOpts').map(x=>`<option>${x}</option>`).join('');$('q-now').selectedIndex=Math.max(0,qn);
  waLink();
  $('rolecards').querySelectorAll('h3').forEach((h,j)=>{const k=['m','a','c','u'][j];h.insertAdjacentHTML('beforebegin',`<img src="shots/${k}-${L}.webp" alt="${t('shotAlt')} ${t('roleNames')[k]}" loading="lazy" width="600" height="450">`)});
- $('prices').innerHTML=t('plans').map(([h,d,list],j)=>`<div class="plan${j===1?' hot':''}">${j===1?`<span class="badge">${t('popular')}</span>`:''}<h3>${h}</h3><p class="from">${d}</p><p class="from">${t('from')}</p><p class="amt">${num(PRICE.monthly[j])} <small>${t('cur')} / ${t('perMonth')}</small></p><p class="setup">${t('setupL')}: ${num(PRICE.setup[j])} ${t('cur')}</p><ul>${list.map(x=>`<li>${x}</li>`).join('')}</ul><a class="btn ${j===1?'a':'o'}" href="#contact">${t('planCta')}</a></div>`).join('');
+ $('prices').innerHTML=t('plans').map(([h,d,list],j)=>`<div class="plan${j===1?' hot':''}">${j===1?`<span class="badge">${t('popular')}</span>`:''}<h3>${h}</h3><p class="from">${d}</p><ul>${list.map(x=>`<li>${x}</li>`).join('')}</ul><a class="btn ${j===1?'a':'o'}" href="https://wa.me/201036236561?text=${encodeURIComponent(t('quoteMsg')(h))}" target="_blank" rel="noopener">${t('planCta')}</a></div>`).join('');
  const cb=t('caseBA');$('ba').innerHTML=`<div class="bf"><h3>${cb[0][0]}</h3><ul>${cb[0][1].map(x=>`<li>${x}</li>`).join('')}</ul></div><div class="af"><h3>${cb[1][0]}</h3><ul>${cb[1][1].map(x=>`<li>${x}</li>`).join('')}</ul></div>`;
  $('cstats').innerHTML=t('caseStats')().map(([n,x])=>`<div><b>${n}</b><span>${x}</span></div>`).join('');
  $('faqs').innerHTML=t('faqs').map(([q,a])=>`<details><summary>${q}</summary><p>${a}</p></details>`).join('');
