@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>كيرلس جون | سيستم إدارة جيم</title>
+<meta name="claude:search" content="صفحة بورتفوليو شخصية لمحاسب ومطوّر بيعمل سيستم إدارة جيمات وفروع رياضية. فيها ديمو تفاعلي ببيانات وهمية: لوحة المدير، فاتورة جديدة، تسجيل حضور، والعملاء، مع تبديل الصلاحيات. شكلها لاندنج بيج عربي بألوان تيل غامق وبرتقالي. Gym management system portfolio, SaaS demo.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b1d21);--ink:light-dark(#0c1b1e,#e8f1f2);--mute:light-dark(#51666a,#9fb6ba);--deep:#0d3a42;--deep2:#0a2c33;--acc:#ff5a36;--line:light-dark(#dfe7e8,#1f3a40);--panel:light-dark(#f3f7f7,#102a30);--card:light-dark(#fff,#0f252a);--ok:#1c9a6b}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 Cairo,Tahoma,sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.15;margin:0}
+h1{font-size:clamp(32px,5vw,52px);font-weight:800}
+h2{font-size:clamp(26px,3.4vw,38px);font-weight:800}
+h3{font-size:18px;font-weight:700}
+p{margin:0}
+a{color:inherit}
+.band{padding-block:clamp(36px,5vw,72px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin-inline:auto}
+nav{position:sticky;top:0;z-index:5;background:var(--deep2);color:#fff;padding:12px max(5vw,16px)}
+nav .wrap{display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+nav b{font-size:18px;margin-inline-end:auto}
+nav a{text-decoration:none;opacity:.85;font-weight:600}
+nav a:hover{opacity:1}
+.hero{background:var(--deep);color:#fff}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:clamp(24px,4vw,56px);align-items:center}
+.hero p.lead{font-size:18px;color:#cfe3e6;margin-top:16px;max-width:34em}
+.facts{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.facts span{background:#ffffff14;border-radius:999px;padding:6px 14px;font-size:14px}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 20px;border-radius:10px;font:700 16px Cairo,sans-serif;border:0;cursor:pointer;text-decoration:none}
+.btn.a{background:var(--acc);color:#fff}
+.btn.g{background:transparent;color:#fff;border:2px solid #ffffff55}
+.btn:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+/* app mock */
+.app{background:var(--card);color:var(--ink);border-radius:16px;box-shadow:0 30px 60px #00000040;overflow:hidden;border:1px solid #ffffff22}
+.bar{display:flex;align-items:center;gap:8px;background:var(--panel);padding:10px 14px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.bar .logo{font-weight:800;color:var(--acc)}
+.bar select{font:600 14px Cairo,sans-serif;min-height:36px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:0 8px}
+.bar .sp{flex:1}
+.tabs{display:flex;gap:4px;padding:8px 10px;border-bottom:1px solid var(--line);overflow-x:auto}
+.tabs button{flex:none;font:600 14px Cairo,sans-serif;min-height:40px;padding:0 14px;border-radius:8px;border:0;background:transparent;color:var(--mute);cursor:pointer}
+.tabs button[aria-selected=true]{background:var(--deep);color:#fff}
+.tabs button:disabled{opacity:.35;cursor:not-allowed}
+.view{padding:16px;min-height:360px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px}
+.kpi{background:var(--panel);border-radius:12px;padding:12px}
+.kpi small{color:var(--mute);font-size:13px;display:block}
+.kpi b{font-size:22px}
+.bars{margin-top:14px;display:grid;gap:8px}
+.row{display:grid;grid-template-columns:7em minmax(0,1fr) 6.5em;gap:8px;align-items:center;font-size:14px}
+.track{background:var(--panel);border-radius:6px;height:18px;overflow:hidden}
+.fill{height:100%;background:var(--deep);border-radius:6px}
+.fill.hot{background:var(--acc)}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{text-align:start;padding:8px 6px;border-bottom:1px solid var(--line)}
+th{color:var(--mute);font-weight:600}
+.tag{display:inline-block;border-radius:999px;padding:1px 10px;font-size:13px;font-weight:600}
+.t-ok{background:#1c9a6b22;color:var(--ok)}.t-w{background:#ff5a3622;color:var(--acc)}.t-f{background:#3b82f622;color:#3b82f6}
+form.inv{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}
+label{display:grid;gap:4px;font-size:14px;font-weight:600;color:var(--mute)}
+input,select.f{font:16px Cairo,sans-serif;min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:0 10px}
+.total{margin-top:14px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;background:var(--panel);border-radius:12px;padding:12px 14px}
+.total b{font-size:24px}
+.note{font-size:13px;color:var(--mute);margin-top:10px}
+.msg{margin-top:10px;font-weight:700;color:var(--ok);min-height:1.6em}
+.msg.err{color:var(--acc)}
+.lock{display:grid;place-items:center;text-align:center;min-height:300px;color:var(--mute)}
+.scroll{overflow-x:auto}
+/* sections */
+.feat{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:clamp(18px,3vw,34px);margin-top:28px}
+.feat div{border-top:3px solid var(--deep);padding-top:14px}
+:root[data-theme=dark] .feat div{border-color:var(--acc)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .feat div{border-color:var(--acc)}}
+.feat p{color:var(--mute);margin-top:6px}
+.sec-sub{color:var(--mute);margin-top:10px;max-width:44em;font-size:17px}
+.alt{background:var(--panel)}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-top:28px;counter-reset:s}
+.step{background:var(--card);border-radius:14px;padding:18px;position:relative}
+.step::before{counter-increment:s;content:counter(s);display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:var(--acc);color:#fff;font-weight:800;margin-bottom:10px}
+.step p{color:var(--mute);margin-top:6px}
+.about{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start}
+.about ul{margin:14px 0 0;padding-inline-start:20px;color:var(--mute)}
+.about li{margin-bottom:6px}
+.contact{background:var(--acc);color:#fff}
+.contact .wrap{display:flex;flex-wrap:wrap;gap:24px;align-items:center;justify-content:space-between}
+.contact p{font-size:18px;margin-top:8px;max-width:36em}
+.contact .btn{background:#fff;color:var(--deep2)}
+.blank{display:inline-block;border-bottom:2px dashed #ffffffaa;min-width:12em;padding-bottom:2px}
+footer{background:var(--deep2);color:#9fb6ba;padding:20px max(5vw,16px);font-size:14px}
+@media(max-width:860px){.hero .wrap,.about{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}.row{grid-template-columns:5.5em minmax(0,1fr) 5.5em}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<nav><div class="wrap"><b>كيرلس جون</b><a href="#demo">الديمو</a><a href="#features">المميزات</a><a href="#process">طريقة الشغل</a><a href="#contact">تواصل</a></div></nav>
+
+<header class="hero band" id="demo">
+ <div class="wrap">
+  <div>
+   <h1>سيستم إدارة جيم متفصّل على مقاس شغلك</h1>
+   <p class="lead">أنا كيرلس، محاسب ومدير حسابات بشتغل جوه مجال الجيمات والفروع الرياضية. بنيت سيستم كامل بيشغّل الفواتير والحضور والاشتراكات والمدربين والصلاحيات لأكتر من فرع، وبعمله لأصحاب الجيمات اللي لسه شغالين على شيتات ودفاتر.</p>
+   <div class="facts"><span>أكتر من فرع بأسعار مختلفة</span><span>صلاحيات لكل موظف</span><span>يشتغل من الموبايل</span><span>تقارير للمدير</span></div>
+   <div class="cta"><a class="btn a" href="#contact">اطلب ديمو لجيمك</a><a class="btn g" href="#features">شوف المميزات</a></div>
+  </div>
+  <div>
+   <div class="app" aria-label="ديمو السيستم">
+    <div class="bar"><span class="logo">GymDesk</span>
+     <select id="branch" aria-label="الفرع"><option value="0">فرع المعادي</option><option value="1">فرع التجمع</option><option value="2">فرع زايد</option></select>
+     <span class="sp"></span>
+     <select id="role" aria-label="الدخول كـ"><option value="m">المدير</option><option value="a">أدمن الفرع</option><option value="c">المدرب</option></select>
+    </div>
+    <div class="tabs" role="tablist" id="tabs"></div>
+    <div class="view" id="view"></div>
+   </div>
+   <p class="note" style="color:#cfe3e6">ديمو تفاعلي ببيانات وأسماء وهمية بالكامل. جرّب تغيّر الفرع أو نوع الدخول.</p>
+  </div>
+ </div>
+</header>
+
+<section class="band" id="features">
+ <div class="wrap">
+  <h2>كل اللي الجيم محتاجه في مكان واحد</h2>
+  <p class="sec-sub">المميزات دي شغالة فعلاً في السيستم اللي بنيته، ونقدر نختار منها اللي يناسب حجم جيمك.</p>
+  <div class="feat" id="feat"></div>
+ </div>
+</section>
+
+<section class="band alt" id="process">
+ <div class="wrap">
+  <h2>من الشيت للسيستم في خطوات واضحة</h2>
+  <div class="steps" id="steps"></div>
+ </div>
+</section>
+
+<section class="band" id="about">
+ <div class="wrap about">
+  <div>
+   <h2>ليه محاسب هو اللي يبني السيستم؟</h2>
+   <p class="sec-sub">لأن أغلب مشاكل الجيمات بتبان في الحسابات: حصص متسجلة غلط، خصومات من غير موافقة، فلوس متحصلتش، وتقفيل شهر بياخد أيام. أنا بقفل فروع كل شهر، فبعرف السيستم لازم يطلّع إيه في الآخر.</p>
+  </div>
+  <div>
+   <h3>اللي هتلاقيه معايا</h3>
+   <ul>
+    <li>بفهم شغل الريسيبشن والمدربين والحسابات من جوه، مش من برا.</li>
+    <li>كل خطوة بتتجرب ببيانات تجريبية الأول قبل ما داتا عملائك تتنقل.</li>
+    <li>داتا كل جيم في قاعدة بيانات خاصة بيه، ونسخة احتياطية أسبوعية.</li>
+    <li>دعم شهري بعد التسليم للتعديلات والإضافات.</li>
+   </ul>
+  </div>
+ </div>
+</section>
+
+<section class="band contact" id="contact">
+ <div class="wrap">
+  <div>
+   <h2>عايز سيستم زي ده لجيمك؟</h2>
+   <p>ابعتلي عدد الفروع وطريقة شغلك الحالية، وأعملك ديمو على أسعارك وباكدجاتك.</p>
+   <p style="margin-top:14px">واتساب: <span class="blank">رقم الواتساب</span><br>إيميل: <span class="blank">الإيميل</span></p>
+  </div>
+  <a class="btn" href="#demo">جرّب الديمو تاني</a>
+ </div>
+</section>
+<footer><div class="wrap">© 2026 كيرلس جون · كل الأسماء والأرقام في الديمو وهمية.</div></footer>
+
+<script>
+{
+const $=i=>document.getElementById(i);
+const fmt=n=>n.toLocaleString('en-US')+' ج.م';
+const branches=[
+ {name:'فرع المعادي',rev:[182,205,198,231,244,262],active:412,visits:96,debt:18400},
+ {name:'فرع التجمع',rev:[121,138,150,147,169,181],active:286,visits:71,debt:9200},
+ {name:'فرع زايد',rev:[64,72,81,95,104,118],active:173,visits:44,debt:5600}];
+const months=['يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
+const packages=[
+ {n:'جيم شهر',p:900,s:null},{n:'جيم 3 شهور',p:2400,s:null},{n:'برايفت 12 حصة',p:3600,s:12},{n:'برايفت 24 حصة',p:6600,s:24},{n:'سباحة 8 حصص',p:1400,s:8}];
+const coaches=['كابتن عمر','كابتن ندى','كابتن يوسف','كابتن مريم'];
+let clients=[
+ {n:'أحمد سامي',ph:'0100 555 0141',pk:'برايفت 12 حصة',c:'كابتن عمر',left:7,end:'2027-01-20',debt:0,st:'ok'},
+ {n:'منة الله خالد',ph:'0111 555 0187',pk:'جيم 3 شهور',c:'-',left:null,end:'2027-02-03',debt:600,st:'ok'},
+ {n:'كريم ماهر',ph:'0122 555 0119',pk:'برايفت 24 حصة',c:'كابتن ندى',left:2,end:'2026-12-28',debt:0,st:'w'},
+ {n:'سلمى عادل',ph:'0155 555 0163',pk:'سباحة 8 حصص',c:'كابتن مريم',left:5,end:'2027-01-11',debt:0,st:'f'},
+ {n:'يوسف طارق',ph:'0101 555 0172',pk:'جيم شهر',c:'-',left:null,end:'2026-12-22',debt:0,st:'w'},
+ {n:'هنا وليد',ph:'0114 555 0128',pk:'برايفت 12 حصة',c:'كابتن عمر',left:10,end:'2027-02-14',debt:1200,st:'ok'}];
+const stName={ok:['ساري','t-ok'],w:['قرب يخلص','t-w'],f:['فريز','t-f']};
+const tabs=[
+ {id:'dash',t:'لوحة المدير',roles:'m'},
+ {id:'inv',t:'فاتورة جديدة',roles:'ma'},
+ {id:'chk',t:'تسجيل حضور',roles:'mac'},
+ {id:'cli',t:'العملاء',roles:'mac'}];
+let cur='dash';
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function role(){return $('role').value}
+function br(){return branches[+$('branch').value]}
+function drawTabs(){
+ const r=role();
+ if(!tabs.find(t=>t.id===cur).roles.includes(r))cur=tabs.find(t=>t.roles.includes(r)).id;
+ $('tabs').innerHTML=tabs.map(t=>`<button role="tab" data-t="${t.id}" aria-selected="${t.id===cur}" ${t.roles.includes(r)?'':'disabled title="مش متاح للصلاحية دي"'}>${t.t}</button>`).join('');
+}
+const views={
+ dash(){
+  const b=br(),max=Math.max(...b.rev),last=b.rev[5],prev=b.rev[4],ch=Math.round((last-prev)/prev*100);
+  return `<div class="kpis">
+   <div class="kpi"><small>إيراد ديسمبر</small><b>${fmt(last*1000)}</b><small>${ch>=0?'+':''}${ch}% عن نوفمبر</small></div>
+   <div class="kpi"><small>اشتراكات سارية</small><b>${b.active}</b></div>
+   <div class="kpi"><small>حضور النهارده</small><b>${b.visits}</b></div>
+   <div class="kpi"><small>مديونيات على العملاء</small><b>${fmt(b.debt)}</b></div></div>
+   <h3 style="margin-top:16px">الإيراد الشهري، ${b.name} (بالألف)</h3>
+   <div class="bars">${b.rev.map((v,i)=>`<div class="row"><span>${months[i]}</span><div class="track"><div class="fill ${i===5?'hot':''}" style="width:${v/max*100}%"></div></div><span>${v} ألف</span></div>`).join('')}</div>`;
+ },
+ inv(){
+  return `<form class="inv" id="invf">
+   <label>العميل<select class="f" id="iv-c">${clients.map((c,i)=>`<option value="${i}">${esc(c.n)}</option>`).join('')}</select></label>
+   <label>الباكدج<select class="f" id="iv-p">${packages.map((p,i)=>`<option value="${i}">${p.n} · ${fmt(p.p)}</option>`).join('')}</select></label>
+   <label>المدرب<select class="f" id="iv-k"><option>-</option>${coaches.map(c=>`<option>${c}</option>`).join('')}</select></label>
+   <label>خصم %<input id="iv-d" type="number" min="0" max="50" value="0" inputmode="numeric"></label>
+   <label>المدفوع<input id="iv-pay" type="number" min="0" inputmode="numeric"></label>
+  </form>
+  <div class="total"><div><small style="color:var(--mute)">الإجمالي بعد الخصم</small><br><b id="iv-t"></b><br><small id="iv-r" style="color:var(--mute)"></small></div><button class="btn a" id="iv-save">حفظ الفاتورة</button></div>
+  <div class="msg" id="iv-m" role="status"></div>
+  <p class="note">${role()==='a'?'أدمن الفرع حد الخصم بتاعه 10%، أكتر من كده محتاج موافقة المدير.':'المدير خصمه مفتوح لحد 50%.'}</p>`;
+ },
+ chk(){
+  return `<label>ابحث بالاسم أو التليفون<input id="ck-q" placeholder="مثلاً كريم أو 0122" autocomplete="off"></label>
+  <div class="scroll" style="margin-top:12px"><table class="stack"><thead><tr><th>العميل</th><th>الباكدج</th><th>الحصص الباقية</th><th></th></tr></thead><tbody id="ck-b"></tbody></table></div>
+  <div class="msg" id="ck-m" role="status"></div>`;
+ },
+ cli(){
+  const r=role(),list=r==='c'?clients.filter(c=>c.c==='كابتن عمر'):clients;
+  return `${r==='c'?'<p class="note" style="margin:0 0 10px">داخل كـ كابتن عمر: بتشوف عملاءك بس ومن غير أي فلوس.</p>':''}
+  <div class="scroll"><table class="stack"><thead><tr><th>العميل</th><th>الباكدج</th><th>الحصص</th><th>الانتهاء</th>${r==='c'?'':'<th>المديونية</th>'}<th>الحالة</th></tr></thead><tbody>
+  ${list.map(c=>`<tr><td>${esc(c.n)}</td><td>${esc(c.pk)}</td><td>${c.left??'مفتوح'}</td><td>${c.end}</td>${r==='c'?'':`<td>${c.debt?fmt(c.debt):'-'}</td>`}<td><span class="tag ${stName[c.st][1]}">${stName[c.st][0]}</span></td></tr>`).join('')}
+  </tbody></table></div>`;
+ }};
+function calc(){
+ const p=packages[+$('iv-p').value],d=Math.max(0,+$('iv-d').value||0),t=Math.round(p.p*(1-d/100)),pay=$('iv-pay').value===''?t:+$('iv-pay').value;
+ $('iv-t').textContent=fmt(t);
+ $('iv-r').textContent=pay<t?'الباقي يتسجل مديونية: '+fmt(t-pay):'مدفوع بالكامل';
+ return {p,d,t,pay};
+}
+function ckRows(){
+ const q=$('ck-q').value.trim().replace(/\s/g,'');
+ const list=clients.map((c,i)=>[c,i]).filter(([c])=>!q||c.n.includes(q)||c.ph.replace(/\s/g,'').includes(q));
+ $('ck-b').innerHTML=list.map(([c,i])=>`<tr><td>${esc(c.n)}</td><td>${esc(c.pk)}</td><td>${c.left??'مفتوح'}</td><td><button class="btn a" style="min-height:36px;padding:0 12px;font-size:14px" data-ck="${i}" ${c.st==='f'?'disabled':''}>${c.st==='f'?'فريز':'سجّل حضور'}</button></td></tr>`).join('')||'<tr><td colspan="4">مفيش نتايج</td></tr>';
+}
+function render(){
+ drawTabs();
+ $('view').innerHTML=views[cur]();
+ if(cur==='inv')calc();
+ if(cur==='chk')ckRows();
+}
+$('tabs').addEventListener('click',e=>{const b=e.target.closest('button[data-t]');if(b&&!b.disabled){cur=b.dataset.t;render()}});
+$('role').addEventListener('change',render);
+$('branch').addEventListener('change',render);
+$('view').addEventListener('input',e=>{if(e.target.id==='ck-q')ckRows();else if(cur==='inv')calc()});
+$('view').addEventListener('change',e=>{if(cur==='inv')calc()});
+$('view').addEventListener('click',e=>{
+ if(e.target.id==='iv-save'){
+  const {p,d,t,pay}=calc(),m=$('iv-m'),lim=role()==='a'?10:50;
+  if(d>lim){m.className='msg err';m.textContent=`الخصم ${d}% أكبر من حدك (${lim}%). اتبعت طلب موافقة للمدير.`;return}
+  const c=clients[+$('iv-c').value];
+  c.pk=p.n;c.left=p.s;c.st='ok';c.debt+=Math.max(0,t-pay);const k=$('iv-k').value;if(k!=='-')c.c=k;
+  const e2=new Date();e2.setMonth(e2.getMonth()+(p.n.includes('3 شهور')?3:1));
+  c.end=`${e2.getFullYear()}-${String(e2.getMonth()+1).padStart(2,'0')}-${String(e2.getDate()).padStart(2,'0')}`;
+  m.className='msg';m.textContent=`اتحفظت فاتورة ${c.n}: ${fmt(t)}. افتح "العملاء" تشوف التحديث.`;
+ }
+ const b=e.target.closest('[data-ck]');
+ if(b){const c=clients[+b.dataset.ck];
+  if(c.left!==null){if(c.left<=0){$('ck-m').className='msg err';$('ck-m').textContent=`${c.n} خلّص حصصه، محتاج يجدد.`;return}c.left--;if(c.left<=2)c.st='w'}
+  ckRows();$('ck-m').className='msg';$('ck-m').textContent=`اتسجل حضور ${c.n}${c.left!==null?`، باقي ${c.left} حصص`:''}.`}
+});
+const feats=[
+ ['فواتير واشتراكات','باكدجات بالحصص أو بالمدة، خصومات بحدود لكل موظف، وتسجيل الباقي مديونية تلقائي.'],
+ ['حضور سريع','بحث بالاسم أو التليفون، خصم الحصة فوراً، وتنبيه لما الاشتراك يقرب يخلص.'],
+ ['فريز وتجديدات','إيقاف الاشتراك ومد تاريخ الانتهاء، ومتابعة اللي محتاج يجدد.'],
+ ['أكتر من فرع','لكل فرع أسعاره ومدربينه، والمدير يشوف كل الفروع ويقارن بينهم.'],
+ ['صلاحيات لكل دور','المدير، أدمن الفرع، المدرب، والعميل، كل واحد يشوف اللي يخصه بس.'],
+ ['المدربين','عملاء كل مدرب، حضوره، تقييماته، ونقط وترتيب للتحفيز.'],
+ ['الشيفتات والعهدة','تسليم واستلام الشيفت، النثريات، ومطابقة الكاش آخر اليوم.'],
+ ['تارجت وتقارير','تارجت شهري لكل فرع وموظف، ومبيعات وإيرادات ومديونيات في تقارير جاهزة.'],
+ ['حساب للعميل','العميل يشوف حصصه وتاريخ انتهائه وفواتيره ورصيده من موبايله.']];
+$('feat').innerHTML=feats.map(([h,p])=>`<div><h3>${h}</h3><p>${p}</p></div>`).join('');
+const steps=[
+ ['نقعد نفهم شغلك','الباكدجات والأسعار والفروع وطريقة الريسيبشن والحسابات.'],
+ ['ديمو على أسعارك','تجرب السيستم ببيانات تجريبية قبل ما تقرر.'],
+ ['ننقل الداتا','العملاء والاشتراكات والأرصدة، ونطابقها مع الشيت القديم.'],
+ ['تدريب وتشغيل','الفريق يشتغل على السيستم والشيت جنبه لحد ما الأرقام تتطابق.'],
+ ['دعم شهري','تعديلات وإضافات ونسخ احتياطية بعد التسليم.']];
+$('steps').innerHTML=steps.map(([h,p])=>`<div class="step"><h3>${h}</h3><p>${p}</p></div>`).join('');
+render();
+}
+</script>
+</body>
+</html>
