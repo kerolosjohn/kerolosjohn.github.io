@@ -5,6 +5,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>كيرلس جون | نظام إدارة ورقابة مالية للجيم</title>
 <meta name="claude:search" content="Bilingual Arabic and English portfolio page for a freelance builder of gym and sports-club management systems. It has an interactive demo with fictional data for four roles: manager dashboard, branch admin invoicing and check-in, a coach page with schedule and ranking, and a client membership page. Dark teal and orange landing page, like a SaaS product site.">
+<meta name="description" content="تابع كل فروع الجيم والفلوس من شاشة واحدة: فواتير وحضور واشتراكات ومدربين وتقارير مالية لكل فرع. جرّب الديمو المجاني.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://kerolosjohn.github.io/">
+<meta property="og:title" content="تابع كل فروعك وفلوسك من شاشة واحدة | GymDesk">
+<meta property="og:description" content="سيستم إدارة ورقابة مالية للجيمات والأكاديميات اللي ليها أكتر من فرع. جرّب الديمو المجاني.">
+<meta property="og:image" content="https://kerolosjohn.github.io/poster.jpg">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
@@ -101,7 +108,6 @@ input,select.f{font:16px Cairo,sans-serif;min-height:44px;border-radius:10px;bor
 .qf label{color:#51666a}
 .qf input,.qf select.f{background:#fff;color:#0c1b1e;border-color:#dfe7e8}
 .contact .qf .btn{background:var(--acc);color:#fff}
-.fab{position:fixed;bottom:16px;right:16px;z-index:9;display:flex;align-items:center;gap:8px;background:#25d366;color:#fff;text-decoration:none;font-weight:800;border-radius:999px;padding:0 18px;min-height:52px;box-shadow:0 8px 20px #0004}
 .proof{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:20px}
 .proof div{display:grid}
 .proof b{font-size:clamp(30px,4vw,44px);font-weight:800;color:var(--acc);line-height:1.1}
@@ -138,6 +144,25 @@ input,select.f{font:16px Cairo,sans-serif;min-height:44px;border-radius:10px;bor
 footer{background:var(--deep2);color:#9fb6ba;padding:20px max(5vw,16px);font-size:14px}
 @media(max-width:860px){.hero .wrap,.about{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}.row{grid-template-columns:5.5em minmax(0,1fr) 5.5em}}
+/* sell additions */
+.rc img{width:100%;aspect-ratio:4/3;object-fit:cover;object-position:top left;border-radius:10px;border:1px solid var(--line);background:var(--panel)}
+[dir=rtl] .rc img{object-position:top right}
+.case{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:start;margin-top:24px}
+.ba{display:grid;gap:12px}
+.ba div{background:var(--card);border-radius:14px;padding:16px}
+.ba h3{margin-bottom:6px}
+.ba ul{margin:0;padding-inline-start:20px;color:var(--mute)}
+.ba .af{border-inline-start:4px solid var(--ok)}
+.ba .bf{border-inline-start:4px solid var(--acc)}
+.cstats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.cstats div{background:var(--card);border-radius:14px;padding:16px;display:grid}
+.cstats b{font-size:clamp(28px,3.6vw,40px);font-weight:800;color:var(--acc);line-height:1.1}
+.cstats span{color:var(--mute);font-size:14px}
+.faq{margin-top:22px;display:grid;gap:10px;max-width:860px}
+.faq details{background:var(--panel);border-radius:12px;padding:0 16px}
+.faq summary{cursor:pointer;font-weight:700;min-height:48px;display:flex;align-items:center}
+.faq details p{color:var(--mute);padding-bottom:14px}
+@media(max-width:860px){.case{grid-template-columns:minmax(0,1fr)}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 
 .lang{font:700 14px Cairo,sans-serif;min-height:40px;padding:0 14px;border-radius:8px;border:2px solid #ffffff55;background:transparent;color:#fff;cursor:pointer}
@@ -174,7 +199,7 @@ footer{background:var(--deep2);color:#9fb6ba;padding:20px max(5vw,16px);font-siz
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
 <body>
-<nav><div class="wrap"><b data-k="name"></b><a href="#demo" data-k="navDemo"></a><a href="#reports" data-k="navRep"></a><a href="#features" data-k="navFeat"></a><a href="#process" data-k="navProc"></a><a href="#contact" data-k="navContact"></a><button id="lang" class="lang" aria-label="Language"></button></div></nav>
+<nav><div class="wrap"><b data-k="name"></b><a href="#demo" data-k="navDemo"></a><a href="#reports" data-k="navRep"></a><a href="#faq" data-k="navFaq"></a><a href="#contact" data-k="navContact"></a><button id="lang" class="lang" aria-label="Language"></button></div></nav>
 
 <header class="hero band" id="demo">
  <div class="wrap">
@@ -200,13 +225,6 @@ footer{background:var(--deep2);color:#9fb6ba;padding:20px max(5vw,16px);font-siz
  </div>
 </header>
 
-<section class="band vband" id="video">
- <div class="wrap vwrap">
-  <div><h2 data-k="vidH"></h2><p class="sec-sub" data-k="vidP"></p></div>
-  <video id="vid" src="demo.mp4" poster="poster.jpg" controls playsinline preload="metadata"></video>
- </div>
-</section>
-
 <section class="band" id="pain">
  <div class="wrap">
   <h2 data-k="painH"></h2>
@@ -214,11 +232,31 @@ footer{background:var(--deep2);color:#9fb6ba;padding:20px max(5vw,16px);font-siz
  </div>
 </section>
 
+<section class="band vband" id="video">
+ <div class="wrap vwrap">
+  <div><h2 data-k="vidH"></h2><p class="sec-sub" data-k="vidP"></p></div>
+  <video id="vid" src="demo.mp4" poster="poster.jpg" controls playsinline preload="metadata"></video>
+ </div>
+</section>
+
+
 <section class="band alt" id="roles">
  <div class="wrap">
   <h2 data-k="rolesH"></h2>
   <p class="sec-sub" data-k="rolesSub"></p>
   <div class="roles" id="rolecards"></div>
+ </div>
+</section>
+
+<section class="band" id="case">
+ <div class="wrap">
+  <h2 data-k="caseH"></h2>
+  <p class="sec-sub" data-k="caseSub"></p>
+  <div class="case">
+   <div class="ba" id="ba"></div>
+   <div class="cstats" id="cstats"></div>
+  </div>
+  <p class="note" data-k="caseNote"></p>
  </div>
 </section>
 
@@ -258,12 +296,18 @@ footer{background:var(--deep2);color:#9fb6ba;padding:20px max(5vw,16px);font-siz
   <div>
    <h2 data-k="aboutH"></h2>
    <p class="sec-sub" data-k="aboutP"></p>
-   <div class="proof" id="proof"></div>
   </div>
   <div>
    <h3 data-k="aboutH3"></h3>
    <ul id="aboutList"></ul>
   </div>
+ </div>
+</section>
+
+<section class="band alt" id="faq">
+ <div class="wrap">
+  <h2 data-k="faqH"></h2>
+  <div class="faq" id="faqs"></div>
  </div>
 </section>
 
@@ -288,7 +332,6 @@ footer{background:var(--deep2);color:#9fb6ba;padding:20px max(5vw,16px);font-siz
   </form>
  </div>
 </section>
-<a class="fab" id="fab" href="https://wa.me/201036236561" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7a2.8 2.8 0 0 0 1.8-1.3 2.3 2.3 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3z"/></svg><span data-k="fab"></span></a>
 <footer><div class="wrap" data-k="footer"></div></footer>
 
 <script>
@@ -297,9 +340,16 @@ const $=i=>document.getElementById(i);
 let L='ar';
 try{L=localStorage.getItem('pf-lang')||'ar'}catch(e){}
 const T={
-ar:{name:'كيرلس جون',navDemo:'الديمو',navFeat:'المميزات',navRep:'التقارير المالية',navProc:'طريقة الشغل',navContact:'تواصل',langBtn:'English',
-h1:'نظام متكامل لإدارة التشغيل والرقابة المالية للجيم',
-lead:'أنا كيرلس، محاسب ومدير حسابات بشتغل جوه مجال الجيمات والفروع الرياضية. بنيت نظام أونلاين بيشغّل الفواتير والحضور والاشتراكات والمدربين والصلاحيات لأكتر من فرع، وبعمله لأصحاب الجيمات اللي لسه شغالين على شيتات ودفاتر.',
+ar:{navFaq:'أسئلة شائعة',shotAlt:'صورة شاشة',
+caseH:'متعمل لأكاديمية رياضية بـ 4 فروع في مصر',caseSub:'السيستم ده متبني لأكاديمية رياضية حقيقية بأربع فروع، كل فرع بأسعاره ومدربينه، وبيتجهّز للتشغيل في فروعها. اسم الأكاديمية وبياناتها مش هتظهر هنا.',
+caseBA:[['قبل السيستم',['شيت إكسل منفصل لكل فرع، وواتساب لتسجيل الحضور','خصومات بتطلع من غير موافقة','تقفيل الشهر بيستنى تجميع الشيتات من الفروع']],['اللي السيستم بيعمله',['شاشة واحدة لكل الفروع: إيراد ومديونيات واشتراكات','كل موظف ليه حد خصم وصلاحيات محددة','التقارير جاهزة لكل فرع في أي وقت']]],
+caseStats:()=>[['4','فروع، كل فرع بأسعاره ومدربينه'],['4','شاشات لأدوار مختلفة: مدير وأدمن فرع ومدرب وعميل'],['+300','اختبار آلي قبل أي تحديث'],['48','صلاحية بيتحكم فيها صاحب الشغل']],
+caseNote:'مفيش أي بيانات عملاء أو أرقام مالية حقيقية في الصفحة.',
+faqH:'أسئلة شائعة',
+faqs:[['محتاج أشتري أجهزة أو أسطّب برنامج؟','لأ. السيستم أونلاين، بيفتح من المتصفح على أي كمبيوتر أو موبايل موجود عندك.'],['الداتا بتاعتي ولا بتاعتك؟','بتاعتك. كل جيم ليه قاعدة بيانات خاصة، وبتاخد نسخة كاملة كل أسبوع على جهازك بصيغة Excel و SQL.'],['ممكن ننقل الداتا اللي على الإكسل؟','أيوه. بننقل العملاء والاشتراكات والأرصدة ونطابقها مع الشيت القديم قبل ما نشتغل.'],['ينفع أبدأ بفرع واحد وأزوّد بعدين؟','أيوه. تبدأ بالفرع اللي عايزه، وتضيف فروع في أي وقت على نفس السيستم.'],['الموظفين هيعرفوا يشتغلوا عليه؟','بدرّب الفريق بنفسي، والشيت بيفضل شغال جنب السيستم لحد ما الأرقام تتطابق.'],['لو احتجت تعديل بعد التسليم؟','فيه دعم شهري للتعديلات والإضافات، وتقدر تكلمني على واتساب في أي وقت.']],
+name:'كيرلس جون',navDemo:'الديمو',navFeat:'المميزات',navRep:'التقارير المالية',navProc:'طريقة الشغل',navContact:'تواصل',langBtn:'English',
+h1:'تابع كل فروعك وفلوسك من شاشة واحدة',
+lead:'الفواتير والحضور والاشتراكات والمدربين والمديونيات لكل فروعك في مكان واحد، وانت عارف كل جنيه دخل فين. أنا كيرلس، محاسب ومدير حسابات في مجال الجيمات، بنيت نظام أونلاين بيشغّل الفواتير والحضور والاشتراكات والمدربين والصلاحيات لأكتر من فرع، وبعمله لأصحاب الجيمات اللي لسه شغالين على شيتات ودفاتر.',
 facts:['متعمل لجيم حقيقي بـ 4 فروع','أكتر من فرع بأسعار مختلفة','صلاحيات لكل موظف','صفحة للمدرب وصفحة للعميل','يشتغل من الموبايل'],
 cta1:'احجز Demo مجاني لجيمك',cta2:'شوف الفيديو',demoNote:'ديمو تفاعلي ببيانات وأسماء وهمية بالكامل. غيّر "الدخول كـ" تشوف شاشة المدير أو الأدمن أو المدرب أو العميل.',
 roleNames:{m:'المدير',a:'أدمن الفرع',c:'المدرب',u:'العميل'},
@@ -331,7 +381,7 @@ steps:[['نقعد نفهم شغلك','الباكدجات والأسعار وال
 aboutH:'ليه محاسب هو اللي يبني السيستم؟',aboutP:'لأن أغلب مشاكل الجيمات بتبان في الحسابات: حصص متسجلة غلط، خصومات من غير موافقة، فلوس متحصلتش، وتقفيل شهر بياخد أيام. أنا بقفل فروع كل شهر، فبعرف السيستم لازم يطلّع إيه في الآخر.',
 proof:[['4','فروع لمجموعة جيمات حقيقية، كل فرع بأسعاره'],['48','صلاحية بيتحكم فيها صاحب الشغل لكل وظيفة'],['+300','اختبار آلي قبل أي تحديث']],proofNote:'السيستم اتبنى لمجموعة جيمات بـ 4 فروع في مصر، وبيتجهّز للتشغيل في فروعها.',aboutH3:'اللي هتلاقيه معايا',about:['بفهم شغل الريسيبشن والمدربين والحسابات من جوه، مش من برا.','كل خطوة بتتجرب ببيانات تجريبية الأول قبل ما داتا عملائك تتنقل.','داتا كل جيم في قاعدة بيانات خاصة بيه، ونسخة احتياطية أسبوعية.','دعم شهري بعد التسليم للتعديلات والإضافات.'],
 painH:'لو ده بيحصل عندك، السيستم ده معمول ليك',
-pains:[['العميل بيقول فاضله حصص والشيت بيقول خلّص','كل حضور بيخصم الحصة لحظتها، والعميل نفسه شايف رصيده.'],['خصومات بتطلع من غير ما تعرف','كل موظف ليه حد خصم، وأكتر منه بيستنى موافقتك.'],['فلوس متحصلتش ومحدش فاكر','الباقي من أي فاتورة بيتسجل مديونية على اسم العميل.'],['تقفيل الشهر بياخد أيام','الإيرادات والمديونيات والتارجت جاهزين لكل فرع في أي وقت.'],['مش عارف مين هيجدد ومين هيمشي','قايمة باللي حصصه أو مدته قربت تخلص علشان تكلمه قبلها.'],['كل فرع شغال بطريقته','نفس السيستم لكل الفروع، وكل فرع بأسعاره ومدربينه.']],
+pains:[['اشتراكات خلصت ومحدش كلّم العميل يجدد','قايمة باللي اشتراكه خلص أو قرب يخلص، ومين اتكلّم ومين لسه.'],['فلوس بتضيع بين الفروع','إيراد ومصروفات وكاش شيفت كل فرع قدامك، وكل شيفت بيتسلّم لشخص تاني.'],['تشيك إن على الورق، والعميل بيقول فاضله حصص','كل حضور بيخصم الحصة لحظتها، والعميل نفسه شايف رصيده.'],['خصومات بتطلع من غير ما تعرف','كل موظف ليه حد خصم، وأكتر منه بيستنى موافقتك.'],['فلوس متحصلتش ومحدش فاكر','الباقي من أي فاتورة بيتسجل مديونية على اسم العميل.'],['تقفيل الشهر بياخد أيام','الإيرادات والمديونيات والتارجت جاهزين لكل فرع في أي وقت.']],
 
 vidH:'شوف النظام شغال في دقيقة',vidP:'جولة سريعة على شاشات المدير والريسيبشن والمدرب والعميل والتقارير المالية، ببيانات وهمية.',
 repH:'رقابة مالية مش مجرد حضور وفواتير',repSub:'كل تقرير جاهز لكل فرع في أي وقت، من غير ما حد يجمّع شيتات آخر الشهر. دوس على أي تقرير تشوفه في الديمو.',
@@ -347,11 +397,18 @@ decNote:'أرقام ديسمبر 2026 بالجنيه، كلها وهمية.',
 secH:'داتا جيمك في أمان',secSub:'نفس الطريقة اللي النظام شغال بيها فعلاً، مش وعود.',
 secs:[['قاعدة بيانات خاصة بيك','داتا كل جيم في قاعدة بيانات لوحدها، مش متشاركة مع حد.'],['صلاحيات من قاعدة البيانات نفسها','الموظف اللي ملوش صلاحية مايقدرش يقرا الداتا حتى لو حاول، مش مجرد زرار مستخبي.'],['نسخة احتياطية أسبوعية','نسخة كاملة كل أسبوع على جهازك بصيغة Excel و SQL، والاسترجاع متجرّب.'],['دخول آمن واتصال مشفّر','كل موظف بحسابه وباسورده، والموقع كله HTTPS.'],['بيانات العملاء متخبية','رقم العميل وتفاصيله بتظهر بس للي شغله محتاجها.'],['فلوس الشيفت بتتسلّم','كل شيفت بيتقفل ويتأكد من شخص تاني قبل ما يتسلم للإدارة.']],
 qfSub:'نتقابل أونلاين أو في الجيم، وأوريك النظام على شغلك في 30 دقيقة ببلاش.',qName:'اسمك',qSoc:'لينك صفحة الجيم (إنستجرام أو فيسبوك)',qWhere:'الـ Demo يبقى',whereOpts:['أونلاين (زووم أو جوجل ميت)','في الجيم عندي'],qWhen:'الميعاد المناسب',whenOpts:['أقرب ميعاد متاح','الصبح','بعد الضهر','بالليل'],qfH:'احجز Demo مجاني لجيمك',qGym:'اسم الجيم',qBr:'عدد الفروع',qNow:'شغال حالياً على',brOpts:['فرع واحد','2 إلى 3 فروع','4 فروع أو أكتر'],nowOpts:['شيت إكسل أو جوجل شيت','دفاتر وورق','برنامج تاني مش مريحني','لسه بفتح الجيم'],
-waMsg:(nm,g,b,n,w,tm,so)=>`أهلاً كيرلس، عايز أحجز Demo مجاني للنظام.${nm?`\nالاسم: ${nm}`:''}${g?`\nالجيم: ${g}`:''}${so?`\nصفحة الجيم: ${so}`:''}\nعدد الفروع: ${b}\nشغالين حالياً على: ${n}\nالـ Demo: ${w}\nالميعاد: ${tm}`,fab:'احجز Demo',
+waMsg:(nm,g,b,n,w,tm,so)=>`أهلاً كيرلس، عايز أحجز Demo مجاني للنظام.${nm?`\nالاسم: ${nm}`:''}${g?`\nالجيم: ${g}`:''}${so?`\nصفحة الجيم: ${so}`:''}\nعدد الفروع: ${b}\nشغالين حالياً على: ${n}\nالـ Demo: ${w}\nالميعاد: ${tm}`,
 contactH:'عايز سيستم زي ده لجيمك؟',contactP:'الديمو اللي فوق مجاني تجربه زي ما انت عايز. ابعتلي عدد الفروع وطريقة شغلك الحالية، وأعملك ديمو على أسعارك وباكدجاتك.',wa:'كلّمني واتساب',mail:'ابعتلي إيميل',waBlank:'رقم الواتساب',mailBlank:'الإيميل',waBtn:'احجز الـ Demo على واتساب',footer:'© 2026 كيرلس جون · كل الأسماء والأرقام في الديمو وهمية.'},
-en:{name:'Kerolos John',navDemo:'Demo',navFeat:'Features',navRep:'Financial reports',navProc:'How I work',navContact:'Contact',langBtn:'عربي',
-h1:'Run your gym and control every pound',
-lead:"I'm Kerolos, an accountant and head of accounts working inside the gym and sports-club business. I built an online system that runs invoicing, check-ins, memberships, coaches and permissions across several branches, and I build it for gym owners who still run on spreadsheets and notebooks.",
+en:{navFaq:'FAQ',shotAlt:'Screenshot:',
+caseH:'Built for a 4-branch sports academy in Egypt',caseSub:'This system was built for a real sports academy with four branches, each with its own prices and coaches, and is being prepared to run in its branches. The academy\'s name and data are not shown here.',
+caseBA:[['Before',['A separate Excel sheet per branch, and WhatsApp for check-ins','Discounts given without approval','Month-end close waiting on sheets from every branch']],['What the system does',['One screen for all branches: revenue, balances due and memberships','Each staff member has a discount limit and set permissions','Reports ready for every branch at any time']]],
+caseStats:()=>[['4','branches, each with its own prices and coaches'],['4','role screens: manager, branch admin, coach and client'],['300+','automated tests before every update'],['48','permissions the owner controls']],
+caseNote:'No client data or real financial figures appear on this page.',
+faqH:'Frequently asked questions',
+faqs:[['Do I need to buy hardware or install software?','No. The system is online and opens in the browser on any computer or phone you already have.'],['Who owns the data?','You do. Each gym has its own database, and you get a full copy every week on your computer as Excel and SQL.'],['Can you move the data from our Excel sheets?','Yes. We move clients, memberships and balances and match them against the old sheet before going live.'],['Can I start with one branch and add more later?','Yes. Start with the branch you want and add branches any time on the same system.'],['Will my staff manage to use it?','I train the team myself, and the sheet keeps running next to the system until the numbers match.'],['What if I need changes after handover?','Monthly support covers changes and additions, and you can reach me on WhatsApp any time.']],
+name:'Kerolos John',navDemo:'Demo',navFeat:'Features',navRep:'Financial reports',navProc:'How I work',navContact:'Contact',langBtn:'عربي',
+h1:'See every branch and every pound from one screen',
+lead:"Invoices, check-ins, memberships, coaches and balances due for all your branches in one place, so you know where every pound went. I'm Kerolos, an accountant and head of accounts working inside the gym and sports-club business. I built an online system that runs invoicing, check-ins, memberships, coaches and permissions across several branches, and I build it for gym owners who still run on spreadsheets and notebooks.",
 facts:['Built for a real 4-branch gym','Multiple branches, own prices','Permissions per staff member','Coach and client pages','Works on mobile'],
 cta1:'Book a free demo for your gym',cta2:'Watch the video',demoNote:'Interactive demo with entirely fictional names and numbers. Switch "Log in as" to see the manager, admin, coach or client screens.',
 roleNames:{m:'Manager',a:'Branch admin',c:'Coach',u:'Client'},
@@ -383,7 +440,7 @@ steps:[['Understand your setup','Packages, prices, branches, and how reception a
 aboutH:'Why have an accountant build it?',aboutP:"Because most gym problems show up in the numbers: sessions logged wrong, discounts without approval, uncollected payments, and a month-end close that takes days. I close branches every month, so I know what the system has to produce in the end.",
 proof:[['4','branches of a real gym group, each with its own prices'],['48','permissions the owner controls per job role'],['300+','automated tests before every update']],proofNote:'The system was built for a 4-branch gym group in Egypt and is being prepared to run in its branches.',aboutH3:'What you get working with me',about:['I know reception, coaching and accounts work from the inside.','Every step is tested on sample data before your client data moves.','Each gym gets its own database and a weekly backup.','Monthly support after handover for changes and additions.'],
 painH:'If this happens at your gym, this system is for you',
-pains:[['The client says sessions are left, the sheet says none','Every check-in deducts the session on the spot, and clients see their own balance.'],['Discounts go out without you knowing','Each staff member has a discount limit; anything above waits for your approval.'],['Unpaid amounts nobody remembers','Whatever is left on an invoice is recorded as debt on the client.'],['Month-end close takes days','Revenue, balances due and targets are ready for every branch at any time.'],["You don't know who will renew and who will leave",'A list of clients whose sessions or time are running out, so you call them first.'],['Every branch works its own way','One system for all branches, each with its own prices and coaches.']],
+pains:[['Memberships ended and nobody called to renew','A list of who has ended or is about to, and who has been called.'],['Money slips through the cracks between branches','Each branch\'s revenue, expenses and shift cash in front of you, and every shift is handed to a second person.'],['Paper check-ins, and clients say they still have sessions','Every check-in deducts the session on the spot, and clients see their own balance.'],['Discounts go out without you knowing','Each staff member has a discount limit; anything above waits for your approval.'],['Unpaid amounts nobody remembers','Whatever is left on an invoice is recorded as debt on the client.'],['Month-end close takes days','Revenue, balances due and targets are ready for every branch at any time.']],
 
 vidH:'See it running in one minute',vidP:'A quick tour of the manager, front desk, coach and client screens and the financial reports, with fictional data.',
 repH:'Financial control, not just check-ins and invoices',repSub:'Every report is ready for every branch at any time, with nobody merging spreadsheets at month end. Pick a report to open it in the demo.',
@@ -399,9 +456,10 @@ decNote:'December 2026 figures in EGP, all fictional.',
 secH:'Your gym data stays safe',secSub:'This is how the system already works, not a promise.',
 secs:[['Your own database','Each gym\'s data lives in its own database, shared with no one.'],['Permissions in the database itself','Staff without a permission cannot read the data even if they try; it is not just a hidden button.'],['Weekly backup','A full copy every week on your own computer (Excel and SQL), with restore tested.'],['Secure logins, encrypted traffic','Every staff member has their own login, and the whole site runs on HTTPS.'],['Client details hidden','A client\'s phone and details show only to staff whose job needs them.'],['Shift cash handed over','Every shift is closed and confirmed by a second person before it goes to management.']],
 qfSub:'We meet online or at your gym, and I show you the system on your own setup in 30 minutes, free.',qName:'Your name',qSoc:'Gym page link (Instagram or Facebook)',qWhere:'Demo',whereOpts:['Online (Zoom or Google Meet)','At my gym'],qWhen:'Best time',whenOpts:['Earliest available','Morning','Afternoon','Evening'],qfH:'Book a free demo for your gym',qGym:'Gym name',qBr:'Branches',qNow:'Currently using',brOpts:['One branch','2 to 3 branches','4 or more'],nowOpts:['Excel or Google Sheets','Paper notebooks','Another app I\'m not happy with','Opening a new gym'],
-waMsg:(nm,g,b,n,w,tm,so)=>`Hi Kerolos, I'd like to book a free demo of the system.${nm?`\nName: ${nm}`:''}${g?`\nGym: ${g}`:''}${so?`\nGym page: ${so}`:''}\nBranches: ${b}\nCurrently using: ${n}\nDemo: ${w}\nTime: ${tm}`,fab:'Book a demo',
+waMsg:(nm,g,b,n,w,tm,so)=>`Hi Kerolos, I'd like to book a free demo of the system.${nm?`\nName: ${nm}`:''}${g?`\nGym: ${g}`:''}${so?`\nGym page: ${so}`:''}\nBranches: ${b}\nCurrently using: ${n}\nDemo: ${w}\nTime: ${tm}`,
 contactH:'Want a system like this for your gym?',contactP:'The demo above is free to try as much as you like. Send me your number of branches and how you work today, and I\'ll build you a demo on your own prices and packages.',wa:'Chat on WhatsApp',mail:'Send me an email',waBlank:'WhatsApp number',mailBlank:'Email address',waBtn:'Book the demo on WhatsApp',footer:'© 2026 Kerolos John · All names and numbers in the demo are fictional.'}};
 const t=k=>T[L][k];
+
 const fmt=n=>L==='ar'?n.toLocaleString('en-US')+' '+t('cur'):t('cur')+' '+n.toLocaleString('en-US');
 const nm=o=>o[L];
 const branches=[{rev:[182,205,198,231,244,262],active:412,visits:96,debt:18400},{rev:[121,138,150,147,169,181],active:286,visits:71,debt:9200},{rev:[64,72,81,95,104,118],active:173,visits:44,debt:5600}];
@@ -595,7 +653,11 @@ function applyLang(){
  $('q-br').innerHTML=t('brOpts').map(x=>`<option>${x}</option>`).join('');$('q-br').selectedIndex=Math.max(0,qb);
  $('q-now').innerHTML=t('nowOpts').map(x=>`<option>${x}</option>`).join('');$('q-now').selectedIndex=Math.max(0,qn);
  waLink();
- $('proof').innerHTML=t('proof').map(([n,x])=>`<div><b>${n}</b><span>${x}</span></div>`).join('')+`<p class="note">${t('proofNote')}</p>`;
+ $('rolecards').querySelectorAll('h3').forEach((h,j)=>{const k=['m','a','c','u'][j];h.insertAdjacentHTML('beforebegin',`<img src="shots/${k}-${L}.webp" alt="${t('shotAlt')} ${t('roleNames')[k]}" loading="lazy" width="600" height="450">`)});
+
+ const cb=t('caseBA');$('ba').innerHTML=`<div class="bf"><h3>${cb[0][0]}</h3><ul>${cb[0][1].map(x=>`<li>${x}</li>`).join('')}</ul></div><div class="af"><h3>${cb[1][0]}</h3><ul>${cb[1][1].map(x=>`<li>${x}</li>`).join('')}</ul></div>`;
+ $('cstats').innerHTML=t('caseStats')().map(([n,x])=>`<div><b>${n}</b><span>${x}</span></div>`).join('');
+ $('faqs').innerHTML=t('faqs').map(([q,a])=>`<details><summary>${q}</summary><p>${a}</p></details>`).join('');
  $('aboutList').innerHTML=t('about').map(x=>`<li>${x}</li>`).join('');
  render();
 }
@@ -603,7 +665,6 @@ function waLink(){
  const u='https://wa.me/201036236561?text=';
  $('q-send').href=u+encodeURIComponent(t('waMsg')($('q-name').value.trim(),$('q-gym').value.trim(),$('q-br').value,$('q-now').value,$('q-where').value,$('q-when').value,$('q-soc').value.trim()));
  $('c-wa').href=u+encodeURIComponent(L==='ar'?'أهلاً كيرلس، عايز أعرف تفاصيل أكتر عن نظام إدارة الجيم.':"Hi Kerolos, I'd like more details about the gym system.");
- $('fab').href=u+encodeURIComponent(L==='ar'?'أهلاً كيرلس، عايز أحجز Demo مجاني لنظام إدارة الجيم.':"Hi Kerolos, I'd like to book a free demo of the gym system.");
 }
 $('qf').addEventListener('input',waLink);$('qf').addEventListener('change',waLink);$('qf').addEventListener('submit',e=>e.preventDefault());
 $('lang').addEventListener('click',()=>{L=L==='ar'?'en':'ar';try{localStorage.setItem('pf-lang',L)}catch(e){}applyLang()});
