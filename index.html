@@ -113,7 +113,7 @@ input,select.f{font:16px Cairo,sans-serif;min-height:44px;border-radius:10px;bor
 .proof b{font-size:clamp(30px,4vw,44px);font-weight:800;color:var(--acc);line-height:1.1}
 .proof span{color:var(--mute);font-size:14px}
 .proof .note{grid-column:1/-1}
-.kicker{display:inline-block;background:#ffffff1a;border-radius:8px;padding:4px 12px;font-weight:700;margin-bottom:14px;direction:ltr}
+.kicker{display:inline-block;background:#ffffff1a;border-radius:8px;padding:4px 12px;font-weight:700;margin-bottom:14px}
 .vband{background:var(--deep2);color:#fff}
 .vwrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:clamp(20px,4vw,48px);align-items:center}
 .vband .sec-sub{color:#cfe3e6}
@@ -204,7 +204,7 @@ footer{background:var(--deep2);color:#9fb6ba;padding:20px max(5vw,16px);font-siz
 <header class="hero band" id="demo">
  <div class="wrap">
   <div>
-   <p class="kicker">Gym Management &amp; Financial Control System</p>
+   <p class="kicker" data-k="kicker"></p>
    <h1 data-k="h1"></h1>
    <p class="lead" data-k="lead"></p>
    <div class="facts" id="facts"></div>
@@ -340,7 +340,7 @@ const $=i=>document.getElementById(i);
 let L='ar';
 try{L=localStorage.getItem('pf-lang')||'ar'}catch(e){}
 const T={
-ar:{navFaq:'أسئلة شائعة',shotAlt:'صورة شاشة',
+ar:{kicker:'كل شيفت بيتقفل بفرق في الكاش، هو فلوس بتضيع منك',navFaq:'أسئلة شائعة',shotAlt:'صورة شاشة',
 caseH:'متعمل لأكاديمية رياضية بـ 4 فروع في مصر',caseSub:'السيستم ده متبني لأكاديمية رياضية حقيقية بأربع فروع، كل فرع بأسعاره ومدربينه، وبيتجهّز للتشغيل في فروعها. اسم الأكاديمية وبياناتها مش هتظهر هنا.',
 caseBA:[['قبل السيستم',['شيت إكسل منفصل لكل فرع، وواتساب لتسجيل الحضور','خصومات بتطلع من غير موافقة','تقفيل الشهر بيستنى تجميع الشيتات من الفروع']],['اللي السيستم بيعمله',['شاشة واحدة لكل الفروع: إيراد ومديونيات واشتراكات','كل موظف ليه حد خصم وصلاحيات محددة','التقارير جاهزة لكل فرع في أي وقت']]],
 caseStats:()=>[['4','فروع، كل فرع بأسعاره ومدربينه'],['4','شاشات لأدوار مختلفة: مدير وأدمن فرع ومدرب وعميل'],['+300','اختبار آلي قبل أي تحديث'],['48','صلاحية بيتحكم فيها صاحب الشغل']],
@@ -399,7 +399,7 @@ secs:[['قاعدة بيانات خاصة بيك','داتا كل جيم في قا
 qfSub:'نتقابل أونلاين أو في الجيم، وأوريك النظام على شغلك في 30 دقيقة ببلاش.',qName:'اسمك',qSoc:'لينك صفحة الجيم (إنستجرام أو فيسبوك)',qWhere:'الـ Demo يبقى',whereOpts:['أونلاين (زووم أو جوجل ميت)','في الجيم عندي'],qWhen:'الميعاد المناسب',whenOpts:['أقرب ميعاد متاح','الصبح','بعد الضهر','بالليل'],qfH:'احجز Demo مجاني لجيمك',qGym:'اسم الجيم',qBr:'عدد الفروع',qNow:'شغال حالياً على',brOpts:['فرع واحد','2 إلى 3 فروع','4 فروع أو أكتر'],nowOpts:['شيت إكسل أو جوجل شيت','دفاتر وورق','برنامج تاني مش مريحني','لسه بفتح الجيم'],
 waMsg:(nm,g,b,n,w,tm,so)=>`أهلاً كيرلس، عايز أحجز Demo مجاني للنظام.${nm?`\nالاسم: ${nm}`:''}${g?`\nالجيم: ${g}`:''}${so?`\nصفحة الجيم: ${so}`:''}\nعدد الفروع: ${b}\nشغالين حالياً على: ${n}\nالـ Demo: ${w}\nالميعاد: ${tm}`,
 contactH:'عايز سيستم زي ده لجيمك؟',contactP:'الديمو اللي فوق مجاني تجربه زي ما انت عايز. ابعتلي عدد الفروع وطريقة شغلك الحالية، وأعملك ديمو على أسعارك وباكدجاتك.',wa:'كلّمني واتساب',mail:'ابعتلي إيميل',waBlank:'رقم الواتساب',mailBlank:'الإيميل',waBtn:'احجز الـ Demo على واتساب',footer:'© 2026 كيرلس جون · كل الأسماء والأرقام في الديمو وهمية.'},
-en:{navFaq:'FAQ',shotAlt:'Screenshot:',
+en:{kicker:'Every shift that closes with a cash gap is money you lose',navFaq:'FAQ',shotAlt:'Screenshot:',
 caseH:'Built for a 4-branch sports academy in Egypt',caseSub:'This system was built for a real sports academy with four branches, each with its own prices and coaches, and is being prepared to run in its branches. The academy\'s name and data are not shown here.',
 caseBA:[['Before',['A separate Excel sheet per branch, and WhatsApp for check-ins','Discounts given without approval','Month-end close waiting on sheets from every branch']],['What the system does',['One screen for all branches: revenue, balances due and memberships','Each staff member has a discount limit and set permissions','Reports ready for every branch at any time']]],
 caseStats:()=>[['4','branches, each with its own prices and coaches'],['4','role screens: manager, branch admin, coach and client'],['300+','automated tests before every update'],['48','permissions the owner controls']],
